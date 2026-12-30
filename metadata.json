@@ -1,0 +1,6 @@
+{
+  "name": "Astoria Studio — Créateur de Thèmes SillyTavern",
+  "description": "Studio visuel et générateur d'extension multi-thèmes pour SillyTavern, conçu pour les yeux sensibles, le RP anime & science-fiction, avec atelier NovelAI Opus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

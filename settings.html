@@ -1,0 +1,75 @@
+<div id="astoria-theme-settings" class="astoria-settings-panel">
+  <div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+      <b>Astoria Theme &amp; Confort Visuel</b>
+      <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+      <div class="astoria-setting-group">
+        <label for="astoria-theme-select">Ambiance visuelle</label>
+        <select id="astoria-theme-select" class="text_pole">
+          <option value="nebula">Nébuleuse Nocturne (Sci-Fi Indigo)</option>
+          <option value="amber">Station Orbitale Ambre (Zéro lumière bleue)</option>
+          <option value="crimson">Sanctuaire Écarlate (Dark Romance / BL)</option>
+          <option value="emerald">Brume d'Émeraude (Serre Calme)</option>
+        </select>
+      </div>
+
+      <div class="astoria-setting-group">
+        <label for="astoria-layout-select">Style des messages</label>
+        <select id="astoria-layout-select" class="text_pole">
+          <option value="echo">Écho (Cartes douces)</option>
+          <option value="whisper">Murmure (Bulles RP droite/gauche)</option>
+          <option value="chronicle">Chronique (Roman centré)</option>
+          <option value="flux">Flux (Minimaliste continu)</option>
+        </select>
+      </div>
+
+      <div class="astoria-setting-group">
+        <label for="astoria-bg-dim">
+          Voile d'assombrissement du fond (<span id="astoria-bg-dim-val">22</span>%)
+        </label>
+        <input id="astoria-bg-dim" type="range" min="0" max="85" step="1" class="neo-range-slider" />
+      </div>
+
+      <div class="astoria-setting-group">
+        <label for="astoria-bubble-alpha">
+          Opacité des bulles pour voir le fond (<span id="astoria-bubble-alpha-val">76</span>%)
+        </label>
+        <input id="astoria-bubble-alpha" type="range" min="35" max="95" step="1" class="neo-range-slider" />
+      </div>
+
+      <div class="astoria-setting-group">
+        <label for="astoria-warmth">
+          Filtre anti-lumière bleue (<span id="astoria-warmth-val">6</span>%)
+        </label>
+        <input id="astoria-warmth" type="range" min="0" max="30" step="1" class="neo-range-slider" />
+      </div>
+
+      <div class="astoria-setting-group">
+        <label for="astoria-font-size">
+          Taille du texte RP (<span id="astoria-font-size-val">15.5</span>px)
+        </label>
+        <input id="astoria-font-size" type="range" min="13.5" max="19" step="0.5" class="neo-range-slider" />
+      </div>
+
+      <div class="astoria-setting-group">
+        <label for="astoria-blur">
+          Flou des panneaux (<span id="astoria-blur-val">10</span>px)
+        </label>
+        <input id="astoria-blur" type="range" min="0" max="20" step="1" class="neo-range-slider" />
+      </div>
+
+      <div class="astoria-setting-checkboxes">
+        <label class="checkbox_label">
+          <input id="astoria-dialogue-highlight" type="checkbox" />
+          <span>Contraste doux pour les dialogues (&laquo; &raquo; / &quot; &quot;)</span>
+        </label>
+        <label class="checkbox_label">
+          <input id="astoria-apply-bg" type="checkbox" />
+          <span>Remplacer mon fond SillyTavern par le fond du thème</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>

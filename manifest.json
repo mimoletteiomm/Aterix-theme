@@ -1,0 +1,12 @@
+{
+  "display_name": "Astoria Eye-Comfort Theme",
+  "loading_order": 12,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Astoria Studio",
+  "version": "1.0.0",
+  "homePage": "https://github.com/your-username/SillyTavern-AstoriaTheme",
+  "auto_update": true
+}

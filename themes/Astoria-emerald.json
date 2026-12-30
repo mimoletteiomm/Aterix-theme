@@ -1,0 +1,20 @@
+{
+  "name": "Astoria — Brume d'Émeraude",
+  "main_text_color": "#D5DFDC",
+  "italics_text_color": "#B0C2BC",
+  "quote_text_color": "#E5EFEA",
+  "blur_tint_color": "rgba(18, 27, 25, 0.85)",
+  "chat_tint_color": "#0C1211",
+  "user_mes_blur_tint_color": "rgba(26, 42, 38, 0.86)",
+  "bot_mes_blur_tint_color": "rgba(17, 26, 24, 0.89)",
+  "shadow_color": "rgba(0, 0, 0, 0.45)",
+  "border_color": "rgba(175, 210, 198, 0.11)",
+  "underline_color": "#6BA696",
+  "blur_strength": 12,
+  "shadow_width": 2,
+  "font_scale": 1,
+  "chat_display": 0,
+  "no_shadows": false,
+  "chat_width": 55,
+  "avatar_style": 1
+}

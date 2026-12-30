@@ -1,0 +1,20 @@
+{
+  "name": "Astoria — Nébuleuse Nocturne",
+  "main_text_color": "#D8DCE8",
+  "italics_text_color": "#B3BBD0",
+  "quote_text_color": "#E6EAF5",
+  "blur_tint_color": "rgba(18, 23, 35, 0.84)",
+  "chat_tint_color": "#0C0F17",
+  "user_mes_blur_tint_color": "rgba(28, 39, 58, 0.86)",
+  "bot_mes_blur_tint_color": "rgba(18, 22, 34, 0.88)",
+  "shadow_color": "rgba(0, 0, 0, 0.45)",
+  "border_color": "rgba(162, 178, 214, 0.12)",
+  "underline_color": "#6E9BC4",
+  "blur_strength": 12,
+  "shadow_width": 2,
+  "font_scale": 1,
+  "chat_display": 0,
+  "no_shadows": false,
+  "chat_width": 55,
+  "avatar_style": 1
+}

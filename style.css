@@ -1,0 +1,582 @@
+/* ==========================================================================
+   Astoria Eye-Comfort Theme — SillyTavern Full UI Theme
+   Inspiré de MoonlitEchoesTheme · Optimisé yeux sensibles, Anime & Sci-Fi RP
+   ========================================================================== */
+
+:root {
+  --astoria-bg-dim: 0.22;
+  --astoria-bubble-alpha: 76%;
+  --astoria-warmth: 6%;
+  --astoria-font-size: 15.5px;
+  --astoria-line-height: 1.7;
+  --astoria-blur: 10px;
+  --astoria-base: #0C0F17;
+  --astoria-surface: rgba(18, 23, 35, 0.84);
+  --astoria-surface-elevated: rgba(24, 30, 46, 0.92);
+  --astoria-user-bubble: rgba(28, 39, 58, 0.86);
+  --astoria-bot-bubble: rgba(18, 22, 34, 0.88);
+  --astoria-text: #D8DCE8;
+  --astoria-text-muted: #949DB5;
+  --astoria-narration: #B3BBD0;
+  --astoria-dialogue: #E6EAF5;
+  --astoria-accent: #6E9BC4;
+  --astoria-accent-soft: rgba(110, 155, 196, 0.16);
+  --astoria-user-accent: #7CA8C8;
+  --astoria-bot-accent: #A193C9;
+  --astoria-border: rgba(162, 178, 214, 0.12);
+
+  /* Variables natives SillyTavern */
+  --SmartThemeBodyColor: var(--astoria-text);
+  --SmartThemeEmColor: var(--astoria-narration);
+  --SmartThemeQuoteColor: var(--astoria-dialogue);
+  --SmartThemeBlurTintColor: var(--astoria-surface);
+  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBorderColor: var(--astoria-border);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeUnderlineColor: var(--astoria-accent);
+}
+
+:root[data-astoria-theme="nebula"] {
+  --astoria-base: #0C0F17;
+  --astoria-surface: rgba(18, 23, 35, 0.84);
+  --astoria-surface-elevated: rgba(24, 30, 46, 0.92);
+  --astoria-user-bubble: rgba(28, 39, 58, 0.86);
+  --astoria-bot-bubble: rgba(18, 22, 34, 0.88);
+  --astoria-text: #D8DCE8;
+  --astoria-text-muted: #949DB5;
+  --astoria-narration: #B3BBD0;
+  --astoria-dialogue: #E6EAF5;
+  --astoria-accent: #6E9BC4;
+  --astoria-accent-soft: rgba(110, 155, 196, 0.16);
+  --astoria-user-accent: #7CA8C8;
+  --astoria-bot-accent: #A193C9;
+  --astoria-border: rgba(162, 178, 214, 0.12);
+
+  /* Variables natives SillyTavern */
+  --SmartThemeBodyColor: var(--astoria-text);
+  --SmartThemeEmColor: var(--astoria-narration);
+  --SmartThemeQuoteColor: var(--astoria-dialogue);
+  --SmartThemeBlurTintColor: var(--astoria-surface);
+  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBorderColor: var(--astoria-border);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeUnderlineColor: var(--astoria-accent);
+}
+
+:root[data-astoria-theme="amber"] {
+  --astoria-base: #110F0E;
+  --astoria-surface: rgba(25, 22, 20, 0.86);
+  --astoria-surface-elevated: rgba(34, 29, 26, 0.94);
+  --astoria-user-bubble: rgba(42, 34, 29, 0.88);
+  --astoria-bot-bubble: rgba(24, 21, 19, 0.90);
+  --astoria-text: #DFD7CC;
+  --astoria-text-muted: #A3988B;
+  --astoria-narration: #BFB4A5;
+  --astoria-dialogue: #EFE6D8;
+  --astoria-accent: #C78E65;
+  --astoria-accent-soft: rgba(199, 142, 101, 0.16);
+  --astoria-user-accent: #D1A07A;
+  --astoria-bot-accent: #9FA897;
+  --astoria-border: rgba(220, 195, 170, 0.11);
+
+  /* Variables natives SillyTavern */
+  --SmartThemeBodyColor: var(--astoria-text);
+  --SmartThemeEmColor: var(--astoria-narration);
+  --SmartThemeQuoteColor: var(--astoria-dialogue);
+  --SmartThemeBlurTintColor: var(--astoria-surface);
+  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBorderColor: var(--astoria-border);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeUnderlineColor: var(--astoria-accent);
+}
+
+:root[data-astoria-theme="crimson"] {
+  --astoria-base: #120E14;
+  --astoria-surface: rgba(26, 20, 29, 0.85);
+  --astoria-surface-elevated: rgba(34, 26, 38, 0.93);
+  --astoria-user-bubble: rgba(44, 29, 43, 0.86);
+  --astoria-bot-bubble: rgba(24, 19, 28, 0.89);
+  --astoria-text: #E0D8DF;
+  --astoria-text-muted: #A493A3;
+  --astoria-narration: #C2B4C2;
+  --astoria-dialogue: #EFE4EE;
+  --astoria-accent: #C27E93;
+  --astoria-accent-soft: rgba(194, 126, 147, 0.16);
+  --astoria-user-accent: #C98A9D;
+  --astoria-bot-accent: #9B8FB8;
+  --astoria-border: rgba(218, 176, 194, 0.12);
+
+  /* Variables natives SillyTavern */
+  --SmartThemeBodyColor: var(--astoria-text);
+  --SmartThemeEmColor: var(--astoria-narration);
+  --SmartThemeQuoteColor: var(--astoria-dialogue);
+  --SmartThemeBlurTintColor: var(--astoria-surface);
+  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBorderColor: var(--astoria-border);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeUnderlineColor: var(--astoria-accent);
+}
+
+:root[data-astoria-theme="emerald"] {
+  --astoria-base: #0C1211;
+  --astoria-surface: rgba(18, 27, 25, 0.85);
+  --astoria-surface-elevated: rgba(24, 36, 33, 0.93);
+  --astoria-user-bubble: rgba(26, 42, 38, 0.86);
+  --astoria-bot-bubble: rgba(17, 26, 24, 0.89);
+  --astoria-text: #D5DFDC;
+  --astoria-text-muted: #8EA39D;
+  --astoria-narration: #B0C2BC;
+  --astoria-dialogue: #E5EFEA;
+  --astoria-accent: #6BA696;
+  --astoria-accent-soft: rgba(107, 166, 150, 0.16);
+  --astoria-user-accent: #7DB5A6;
+  --astoria-bot-accent: #8CA3B8;
+  --astoria-border: rgba(175, 210, 198, 0.11);
+
+  /* Variables natives SillyTavern */
+  --SmartThemeBodyColor: var(--astoria-text);
+  --SmartThemeEmColor: var(--astoria-narration);
+  --SmartThemeQuoteColor: var(--astoria-dialogue);
+  --SmartThemeBlurTintColor: var(--astoria-surface);
+  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBorderColor: var(--astoria-border);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeUnderlineColor: var(--astoria-accent);
+}
+
+/* --------------------------------------------------------------------------
+   1. FOND D'ÉCRAN SILLYTAVERN TOUJOURS VISIBLE & CONFORT VISUEL
+   -------------------------------------------------------------------------- */
+html {
+  background-color: var(--astoria-base) !important;
+  color: var(--astoria-text) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Garde body transparent pour ne jamais masquer #bg1 / #bg_custom de SillyTavern */
+body {
+  background-color: transparent !important;
+  color: var(--astoria-text) !important;
+}
+
+#bg1,
+#bg_custom {
+  filter: sepia(var(--astoria-warmth));
+}
+
+html.astoria-bundled-bg #bg1,
+html.astoria-bundled-bg #bg_custom {
+  background-image: var(--astoria-bg-image) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+}
+
+#bg1::after,
+#bg_custom::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 15, var(--astoria-bg-dim));
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. BARRE SUPÉRIEURE (#top-bar / #top-settings-holder) & TIROIRS (.drawer)
+   -------------------------------------------------------------------------- */
+#top-bar {
+  background: var(--astoria-surface-elevated) !important;
+  backdrop-filter: blur(var(--astoria-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--astoria-blur)) !important;
+  border-bottom: 1px solid var(--astoria-border) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+#top-settings-holder .drawer-icon {
+  color: var(--astoria-text-muted) !important;
+  transition: color 160ms ease, transform 160ms ease, background-color 160ms ease;
+  border-radius: 8px;
+}
+
+#top-settings-holder .drawer-icon:hover,
+#top-settings-holder .drawer-icon.openIcon {
+  color: var(--astoria-accent) !important;
+  background-color: var(--astoria-accent-soft) !important;
+}
+
+.drawer-content,
+#left-nav-panel,
+#right-nav-panel,
+#character_popup,
+#shadow_popup {
+  background: var(--astoria-surface-elevated) !important;
+  backdrop-filter: blur(calc(var(--astoria-blur) + 4px)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--astoria-blur) + 4px)) !important;
+  border: 1px solid var(--astoria-border) !important;
+  color: var(--astoria-text) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45) !important;
+}
+
+.drawer-header,
+.standoutHeader,
+.inline-drawer-header {
+  border-bottom: 1px solid var(--astoria-border) !important;
+  color: var(--astoria-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. ZONE DE CHAT (#sheld & #chat) & MESSAGES (.mes)
+   -------------------------------------------------------------------------- */
+#sheld {
+  max-width: 1080px;
+  margin: 0 auto;
+  background: transparent !important;
+}
+
+#chat {
+  background: transparent !important;
+  border: none !important;
+  padding: 16px 14px 28px !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--astoria-border) transparent;
+}
+
+#chat .mes {
+  position: relative;
+  margin: 0 0 14px 0 !important;
+  padding: 16px 18px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--astoria-border) !important;
+  background: color-mix(in srgb, var(--astoria-base) var(--astoria-bubble-alpha), transparent) !important;
+  backdrop-filter: blur(var(--astoria-blur));
+  -webkit-backdrop-filter: blur(var(--astoria-blur));
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+#chat .mes[is_user="true"] {
+  background: color-mix(in srgb, var(--astoria-user-accent) 14%, color-mix(in srgb, var(--astoria-base) var(--astoria-bubble-alpha), transparent)) !important;
+  border-color: color-mix(in srgb, var(--astoria-user-accent) 32%, transparent) !important;
+}
+
+#chat .mes[is_user="false"]:not([is_system="true"]) {
+  background: color-mix(in srgb, var(--astoria-base) var(--astoria-bubble-alpha), transparent) !important;
+  border-color: color-mix(in srgb, var(--astoria-bot-accent) 24%, transparent) !important;
+}
+
+#chat .mes[is_system="true"] {
+  background: rgba(15, 17, 24, 0.72) !important;
+  border-style: dashed !important;
+  color: var(--astoria-text-muted) !important;
+}
+
+/* --- Avatars (Bot & Persona Masculin) --- */
+#chat .mes .avatar img,
+.avatar img {
+  border-radius: 12px !important;
+  border: 1.5px solid var(--astoria-border) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  object-fit: cover;
+}
+
+#chat .mes[is_user="true"] .avatar img {
+  border-color: color-mix(in srgb, var(--astoria-user-accent) 55%, transparent) !important;
+}
+
+#chat .mes[is_user="false"] .avatar img {
+  border-color: color-mix(in srgb, var(--astoria-bot-accent) 55%, transparent) !important;
+}
+
+/* --- Noms & Métadonnées --- */
+#chat .mes .ch_name {
+  margin-bottom: 6px;
+}
+
+#chat .mes .name_text {
+  font-weight: 600 !important;
+  letter-spacing: 0.015em;
+  color: var(--astoria-bot-accent) !important;
+}
+
+#chat .mes[is_user="true"] .name_text {
+  color: var(--astoria-user-accent) !important;
+}
+
+#chat .mes .timestamp {
+  color: var(--astoria-text-muted) !important;
+  font-size: 0.78em !important;
+  opacity: 0.78;
+}
+
+/* --- Boutons d'actions et Swipes --- */
+#chat .mes .mes_buttons {
+  opacity: 0.55;
+  transition: opacity 150ms ease;
+}
+
+#chat .mes:hover .mes_buttons {
+  opacity: 1;
+}
+
+#chat .mes .mes_button,
+.swipe_left,
+.swipe_right {
+  color: var(--astoria-text-muted) !important;
+  border-radius: 6px;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+#chat .mes .mes_button:hover,
+.swipe_left:hover,
+.swipe_right:hover {
+  color: var(--astoria-accent) !important;
+  background: var(--astoria-accent-soft) !important;
+}
+
+.swipes-counter {
+  color: var(--astoria-text-muted) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Typographie RP & Confort de Lecture --- */
+#chat .mes .mes_text {
+  font-size: var(--astoria-font-size) !important;
+  line-height: var(--astoria-line-height) !important;
+  color: var(--astoria-text) !important;
+  max-width: 72ch;
+}
+
+#chat .mes .mes_text em,
+#chat .mes .mes_text i {
+  color: var(--astoria-narration) !important;
+  font-style: italic;
+}
+
+:root[data-astoria-dialogue="enhanced"] #chat .mes .mes_text q {
+  color: var(--astoria-dialogue) !important;
+  font-weight: 500;
+}
+
+#chat .mes .mes_text strong {
+  color: var(--astoria-dialogue) !important;
+  font-weight: 600;
+}
+
+#chat .mes .mes_text blockquote {
+  border-left: 2px solid var(--astoria-accent) !important;
+  background: var(--astoria-accent-soft) !important;
+  padding: 8px 14px !important;
+  border-radius: 0 8px 8px 0 !important;
+  margin: 10px 0 !important;
+}
+
+#chat .mes .mes_text code,
+#chat .mes .mes_text pre {
+  background: rgba(8, 10, 14, 0.78) !important;
+  border: 1px solid var(--astoria-border) !important;
+  color: var(--astoria-text) !important;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   4. VARIANTES DE MISE EN PAGE DES MESSAGES (STYLE MOONLIT ECHOES)
+   -------------------------------------------------------------------------- */
+
+/* Style Murmure : bulles asymétriques droite/gauche pour bien séparer Bot & Persona */
+:root[data-astoria-layout="whisper"] #chat .mes {
+  max-width: 84% !important;
+}
+
+:root[data-astoria-layout="whisper"] #chat .mes[is_user="true"] {
+  margin-left: auto !important;
+  flex-direction: row-reverse;
+  border-bottom-right-radius: 4px !important;
+}
+
+:root[data-astoria-layout="whisper"] #chat .mes[is_user="true"] .mes_block {
+  text-align: left;
+}
+
+:root[data-astoria-layout="whisper"] #chat .mes[is_user="false"] {
+  margin-right: auto !important;
+  border-bottom-left-radius: 4px !important;
+}
+
+/* Style Chronique : roman centré très reposant pour les longs RP */
+:root[data-astoria-layout="chronicle"] #chat .mes {
+  max-width: 780px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 20px 26px !important;
+  border-radius: 10px !important;
+}
+
+/* Style Flux : épuré avec séparateurs discrets */
+:root[data-astoria-layout="flux"] #chat .mes {
+  background: rgba(12, 14, 20, 0.42) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--astoria-border) !important;
+  border-radius: 0 !important;
+  margin-bottom: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. COMPOSER & ZONE DE SAISIE (#send_form)
+   -------------------------------------------------------------------------- */
+#send_form {
+  background: var(--astoria-surface-elevated) !important;
+  backdrop-filter: blur(var(--astoria-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--astoria-blur)) !important;
+  border: 1px solid var(--astoria-border) !important;
+  border-radius: 14px !important;
+  padding: 6px 10px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+#send_textarea {
+  background: transparent !important;
+  color: var(--astoria-text) !important;
+  font-size: var(--astoria-font-size) !important;
+  line-height: 1.55 !important;
+  border: none !important;
+}
+
+#send_textarea::placeholder {
+  color: var(--astoria-text-muted) !important;
+  opacity: 0.7;
+}
+
+#send_but,
+#options_button,
+#extensionsMenuButton {
+  color: var(--astoria-text-muted) !important;
+  border-radius: 8px !important;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+#send_but:hover,
+#options_button:hover,
+#extensionsMenuButton:hover {
+  color: var(--astoria-accent) !important;
+  background: var(--astoria-accent-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. LISTE DE PERSONNAGES, LOREBOOK, MODALES & FORMULAIRES
+   -------------------------------------------------------------------------- */
+.character_select,
+.bogus_folder_select,
+.world_entry,
+.list-group-item {
+  background: var(--astoria-surface) !important;
+  border: 1px solid var(--astoria-border) !important;
+  border-radius: 10px !important;
+  color: var(--astoria-text) !important;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.character_select:hover,
+.world_entry:hover {
+  background: var(--astoria-surface-elevated) !important;
+  border-color: var(--astoria-accent) !important;
+}
+
+.character_select.is_fav .ch_name {
+  color: var(--astoria-user-accent) !important;
+}
+
+.tag {
+  background: var(--astoria-accent-soft) !important;
+  border: 1px solid var(--astoria-border) !important;
+  color: var(--astoria-text) !important;
+  border-radius: 6px !important;
+}
+
+.popup,
+.dialogue_popup,
+dialog.popup {
+  background: var(--astoria-surface-elevated) !important;
+  border: 1px solid var(--astoria-border) !important;
+  border-radius: 16px !important;
+  color: var(--astoria-text) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+}
+
+.menu_button {
+  background: var(--astoria-surface) !important;
+  border: 1px solid var(--astoria-border) !important;
+  color: var(--astoria-text) !important;
+  border-radius: 8px !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.menu_button:hover {
+  background: var(--astoria-accent-soft) !important;
+  border-color: var(--astoria-accent) !important;
+}
+
+.menu_button.primary-button,
+.popup-button-ok {
+  background: var(--astoria-accent) !important;
+  color: #0b0d12 !important;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="password"],
+select.text_pole,
+textarea.text_pole,
+.text_pole {
+  background: rgba(10, 12, 18, 0.65) !important;
+  border: 1px solid var(--astoria-border) !important;
+  color: var(--astoria-text) !important;
+  border-radius: 8px !important;
+}
+
+input.text_pole:focus,
+textarea.text_pole:focus,
+select.text_pole:focus {
+  border-color: var(--astoria-accent) !important;
+  outline: none !important;
+}
+
+.astoria-settings-panel .astoria-setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.astoria-settings-panel .astoria-setting-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Scrollbars discrètes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--astoria-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--astoria-accent);
+}
+
+@media (max-width: 768px) {
+  #chat .mes {
+    padding: 12px 14px !important;
+    max-width: 100% !important;
+  }
+}

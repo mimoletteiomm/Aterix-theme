@@ -1,0 +1,20 @@
+{
+  "name": "Astoria — Station Orbitale Ambre",
+  "main_text_color": "#DFD7CC",
+  "italics_text_color": "#BFB4A5",
+  "quote_text_color": "#EFE6D8",
+  "blur_tint_color": "rgba(25, 22, 20, 0.86)",
+  "chat_tint_color": "#110F0E",
+  "user_mes_blur_tint_color": "rgba(42, 34, 29, 0.88)",
+  "bot_mes_blur_tint_color": "rgba(24, 21, 19, 0.90)",
+  "shadow_color": "rgba(0, 0, 0, 0.45)",
+  "border_color": "rgba(220, 195, 170, 0.11)",
+  "underline_color": "#C78E65",
+  "blur_strength": 12,
+  "shadow_width": 2,
+  "font_scale": 1,
+  "chat_display": 0,
+  "no_shadows": false,
+  "chat_width": 55,
+  "avatar_style": 1
+}
