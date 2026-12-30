@@ -3,10 +3,10 @@
   "main_text_color": "#E4DCE3",
   "italics_text_color": "#C6B8C6",
   "quote_text_color": "#F2E8F1",
-  "blur_tint_color": "rgba(20, 14, 23, 0.72)",
-  "chat_tint_color": "rgba(20, 14, 23, 0)",
-  "user_mes_blur_tint_color": "rgba(36, 23, 35, 0.46)",
-  "bot_mes_blur_tint_color": "rgba(20, 14, 23, 0.46)",
+  "blur_tint_color": "rgba(20, 14, 23, 0.68)",
+  "chat_tint_color": "rgba(0, 0, 0, 0)",
+  "user_mes_blur_tint_color": "rgba(36, 23, 35, 0.42)",
+  "bot_mes_blur_tint_color": "rgba(20, 14, 23, 0.42)",
   "shadow_color": "rgba(0, 0, 0, 0.35)",
   "border_color": "rgba(218, 176, 194, 0.17)",
   "underline_color": "#C27E93",
@@ -15,8 +15,8 @@
   "font_scale": 1,
   "chat_display": 0,
   "no_shadows": false,
-  "chat_width": 64,
+  "chat_width": 66,
   "avatar_style": 1,
   "waifuMode": false,
-  "custom_css": "#preloader { background: rgba(20, 14, 23, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: #E4DCE3 !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: #C27E93 !important; }"
+  "custom_css": "#preloader { background: rgba(20, 14, 23, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: #E4DCE3 !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: #C27E93 !important; }\n#sheld, #chat { background: transparent !important; }"
 }

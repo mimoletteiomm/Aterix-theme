@@ -107,44 +107,43 @@ export const CHAT_LAYOUTS: Array<{
   description: string;
 }> = [
   {
-    id: 'hud',
-    name: 'Cyber-HUD (Sci-Fi)',
-    description: 'Cartes glassmorphiques avec coins biseautés, encoches d’angle et badges de rôle.',
+    id: 'echo',
+    name: 'Écho (Grand Portrait)',
+    description: 'Grands portraits anime verticaux avec fondu doux dans la carte (style Visual Novel).',
   },
   {
     id: 'whisper',
-    name: 'Murmure (Bulles RP)',
-    description: 'Bulles asymétriques droite/gauche très transparentes pour séparer ton perso du bot.',
+    name: 'Whisper (Portrait Fondu)',
+    description: 'Portrait en coin subtilement fondu en dégradé dans le coin de chaque message.',
   },
   {
-    id: 'echo',
-    name: 'Écho (Cartes Douces)',
-    description: 'Messages en cartes pleines largeur avec séparation nette et aérée.',
+    id: 'ripple',
+    name: 'Ripple (Panneau Latéral)',
+    description: 'Colonne portrait pleine hauteur façon carte de personnage sci-fi.',
   },
   {
-    id: 'chronicle',
-    name: 'Chronique (Roman)',
-    description: 'Mise en page centrée style light-novel, idéale pour les longs paragraphes.',
+    id: 'tide',
+    name: 'Tide (Bulles RP)',
+    description: 'Bulles asymétriques droite/gauche transparentes pour distinguer Bot et Persona.',
   },
   {
-    id: 'flux',
-    name: 'Flux (Minimaliste)',
-    description: 'Épuré sans cadres lourds, séparateurs fins et transparence maximale.',
+    id: 'hush',
+    name: 'Hush (Roman Épuré)',
+    description: 'Lecture large centrée style light-novel sans grands portraits.',
   },
 ];
 
 export const DEFAULT_COMFORT: ComfortSettings = {
-  bgDimOpacity: 0.14,
-  bubbleOpacity: 0.46,
+  bgDimOpacity: 0.0,
+  bubbleOpacity: 0.42,
   blurStrength: 8,
   fontSize: 15.5,
   lineHeight: 1.7,
-  warmthFilter: 6,
+  warmthFilter: 4,
   highReadabilityDialogue: true,
   showAvatarsRounded: true,
   compactTopBar: false,
   preserveUserBackground: true,
-  showOrbitalHud: true,
   showCornerOrnaments: true,
 };
 

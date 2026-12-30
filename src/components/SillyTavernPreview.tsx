@@ -17,7 +17,6 @@ import {
   ChatLayoutId,
   ComfortSettings,
   ExtensionMeta,
-  ThemeId,
   ThemePalette,
 } from '../types/theme';
 
@@ -28,9 +27,6 @@ interface SillyTavernPreviewProps {
   meta: ExtensionMeta;
   botAvatarUrl: string;
   userAvatarUrl: string;
-  onSelectTheme?: (id: ThemeId) => void;
-  onSelectLayout?: (id: ChatLayoutId) => void;
-  onChangeBubbleOpacity?: (opacity: number) => void;
 }
 
 type DrawerTab = 'none' | 'api' | 'lorebook' | 'extensions' | 'characters';
@@ -55,9 +51,6 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
   meta,
   botAvatarUrl,
   userAvatarUrl,
-  onSelectTheme,
-  onSelectLayout,
-  onChangeBubbleOpacity,
 }) => {
   const [openDrawer, setOpenDrawer] = useState<DrawerTab>('none');
   const [showModal, setShowModal] = useState(false);
@@ -145,7 +138,6 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
     setOpenDrawer((cur) => (cur === tab ? 'none' : tab));
   };
 
-  const avatarRadius = comfort.showAvatarsRounded ? '10px' : '9999px';
   const panelAlpha = Math.min(0.92, comfort.bubbleOpacity + 0.24);
   const panelBg = `rgba(${theme.bgRgb}, ${panelAlpha.toFixed(2)})`;
 
@@ -158,7 +150,7 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
         color: theme.textPrimary,
       }}
     >
-      {/* Background image + optional subtle dimmer */}
+      {/* Background image — 100% pure by default (0% dim overlay unless adjusted) */}
       {!bgError && (
         <img
           key={theme.defaultBackground}
@@ -172,12 +164,14 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
           }}
         />
       )}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundColor: `rgba(8, 10, 15, ${comfort.bgDimOpacity})`,
-        }}
-      />
+      {comfort.bgDimOpacity > 0 && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundColor: `rgba(8, 10, 15, ${comfort.bgDimOpacity})`,
+          }}
+        />
+      )}
 
       {/* SillyTavern #top-bar */}
       <div
@@ -232,78 +226,6 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
         </button>
       </div>
 
-      {/* #astoria-orbital-hud (injected HTML HUD inside #sheld) */}
-      {comfort.showOrbitalHud && (
-        <div
-          className="relative z-20 mx-3.5 mt-2.5 px-3.5 py-2 rounded-xl border flex flex-wrap items-center justify-between gap-2.5 text-xs shrink-0"
-          style={{
-            backgroundColor: panelBg,
-            backdropFilter: `blur(${comfort.blurStrength}px)`,
-            borderColor: theme.borderSubtle,
-          }}
-        >
-          <div className="flex items-center gap-1.5 font-semibold">
-            <span style={{ color: theme.botAccent }}>{meta.botName}</span>
-            <span style={{ color: theme.textSecondary }}>×</span>
-            <span style={{ color: theme.userAccent }}>{meta.personaName}</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center gap-1.5">
-              {(
-                [
-                  { id: 'nebula' as ThemeId, color: '#6E9BC4', label: 'Nébuleuse' },
-                  { id: 'amber' as ThemeId, color: '#C78E65', label: 'Ambre' },
-                  { id: 'crimson' as ThemeId, color: '#C27E93', label: 'Écarlate' },
-                  { id: 'emerald' as ThemeId, color: '#6BA696', label: 'Émeraude' },
-                ] as const
-              ).map((sw) => (
-                <button
-                  key={sw.id}
-                  type="button"
-                  title={sw.label}
-                  onClick={() => onSelectTheme?.(sw.id)}
-                  className="w-3.5 h-3.5 rounded-full border cursor-pointer transition-transform hover:scale-110"
-                  style={{
-                    backgroundColor: sw.color,
-                    borderColor: theme.id === sw.id ? '#FFFFFF' : 'rgba(255,255,255,0.25)',
-                  }}
-                />
-              ))}
-            </div>
-
-            <select
-              value={layout}
-              onChange={(e) => onSelectLayout?.(e.target.value as ChatLayoutId)}
-              className="px-2 py-0.5 rounded-md border text-[11px] bg-black/40"
-              style={{ borderColor: theme.borderSubtle, color: theme.textPrimary }}
-            >
-              <option value="hud">Cyber-HUD</option>
-              <option value="whisper">Murmure</option>
-              <option value="echo">Écho</option>
-              <option value="chronicle">Chronique</option>
-              <option value="flux">Flux</option>
-            </select>
-
-            <label className="flex items-center gap-1.5 text-[11px]" style={{ color: theme.textSecondary }}>
-              <span>Box</span>
-              <input
-                type="range"
-                min={0.1}
-                max={0.9}
-                step={0.02}
-                value={comfort.bubbleOpacity}
-                onChange={(e) => onChangeBubbleOpacity?.(Number(e.target.value))}
-                className="w-16 accent-[#6E9BC4]"
-              />
-              <span className="font-mono tabular-nums" style={{ color: theme.textPrimary }}>
-                {Math.round(comfort.bubbleOpacity * 100)}%
-              </span>
-            </label>
-          </div>
-        </div>
-      )}
-
       {/* Interactive Drawer Overlay */}
       {openDrawer !== 'none' && (
         <div
@@ -355,8 +277,8 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
                     src={char.img}
                     alt={char.name}
                     referrerPolicy="no-referrer"
-                    className="w-10 h-10 object-cover shrink-0 border"
-                    style={{ borderRadius: avatarRadius, borderColor: theme.borderSubtle }}
+                    className="w-11 h-14 object-cover shrink-0 border rounded-lg"
+                    style={{ borderColor: theme.borderSubtle }}
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-semibold truncate">{char.name}</div>
@@ -408,7 +330,7 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
                 <div className="font-mono font-semibold" style={{ color: theme.accent }}>{Math.round(comfort.bubbleOpacity * 100)}%</div>
               </div>
               <div className="p-2.5 rounded-lg border" style={{ backgroundColor: `rgba(${theme.bgRgb}, 0.55)`, borderColor: theme.borderSubtle }}>
-                <div className="mb-1" style={{ color: theme.textSecondary }}>Style actif</div>
+                <div className="mb-1" style={{ color: theme.textSecondary }}>Style Moonlit</div>
                 <div className="font-semibold uppercase">{layout}</div>
               </div>
             </div>
@@ -417,79 +339,124 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
           {openDrawer === 'extensions' && (
             <div className="text-xs space-y-2" style={{ color: theme.textSecondary }}>
               <p style={{ color: theme.textPrimary }}>
-                <strong>Astoria Theme</strong> synchronise automatiquement les 4 UI Themes natifs dans SillyTavern et ajoute le HUD Orbital + ornements d&apos;angles CSS.
+                Tous les réglages sont rangés proprement ici dans <strong>Extensions → Astoria Theme</strong> (aucune boîte intrusive dans ton chat).
               </p>
               <p>
-                Ambiance : <span style={{ color: theme.accent }}>{theme.name}</span> · Box :{' '}
-                <span className="font-mono">{Math.round(comfort.bubbleOpacity * 100)}%</span> · Filtre bleu :{' '}
-                <span className="font-mono">{comfort.warmthFilter}%</span>
+                Ambiance : <span style={{ color: theme.accent }}>{theme.name}</span> · Style :{' '}
+                <span className="font-semibold uppercase">{layout}</span> · Opacité box :{' '}
+                <span className="font-mono">{Math.round(comfort.bubbleOpacity * 100)}%</span>
               </p>
             </div>
           )}
         </div>
       )}
 
-      {/* Main #chat area */}
-      <div className="relative z-10 flex-1 overflow-y-auto px-4 py-4 space-y-3.5">
+      {/* Main #chat area — ZERO overlay HUD box inside chat! */}
+      <div className="relative z-10 flex-1 overflow-y-auto px-4 py-5 space-y-4">
         {messages.map((msg) => {
           const isUser = msg.isUser;
           const authorDisplay = isUser ? meta.personaName : meta.botName;
           const activeContent = msg.swipes[msg.activeSwipe];
 
-          const isHud = layout === 'hud';
+          const isEcho = layout === 'echo';
           const isWhisper = layout === 'whisper';
-          const isChronicle = layout === 'chronicle';
-          const isFlux = layout === 'flux';
+          const isRipple = layout === 'ripple';
+          const isTide = layout === 'tide';
+          const isHush = layout === 'hush';
 
           const rgb = isUser ? theme.userRgb : theme.bgRgb;
-          const alpha = isFlux ? Math.max(0.08, comfort.bubbleOpacity * 0.55) : comfort.bubbleOpacity;
           const cornerAccent = isUser ? theme.userAccent : theme.botAccent;
+
+          const cardPadding = isRipple ? '0px' : isHush ? '20px 24px' : '16px 18px';
+          const cardRadius = isTide
+            ? isUser
+              ? '16px 16px 4px 16px'
+              : '16px 16px 16px 4px'
+            : '16px';
+
+          const avatarStyle: React.CSSProperties = isEcho
+            ? {
+                width: '104px',
+                height: '160px',
+                borderRadius: '12px',
+                WebkitMaskImage: 'linear-gradient(to bottom, #000 76%, transparent 100%)',
+                maskImage: 'linear-gradient(to bottom, #000 76%, transparent 100%)',
+              }
+            : isWhisper
+              ? {
+                  width: '92px',
+                  height: '124px',
+                  marginLeft: '-18px',
+                  marginTop: '-16px',
+                  marginBottom: '-16px',
+                  borderRadius: '14px 0 0 0',
+                  border: 'none',
+                  WebkitMaskImage:
+                    'linear-gradient(135deg, rgba(0,0,0,0.95) 36%, rgba(0,0,0,0) 96%)',
+                  maskImage:
+                    'linear-gradient(135deg, rgba(0,0,0,0.95) 36%, rgba(0,0,0,0) 96%)',
+                }
+              : isRipple
+                ? {
+                    width: '112px',
+                    height: '100%',
+                    minHeight: '168px',
+                    borderRadius: '0px',
+                    border: 'none',
+                    borderRight: `1px solid ${theme.borderSubtle}`,
+                  }
+                : isTide
+                  ? {
+                      width: '48px',
+                      height: '48px',
+                      borderRadius: '9999px',
+                    }
+                  : {
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '8px',
+                    };
 
           return (
             <div
               key={msg.id}
-              className="group relative transition-all"
+              className="group relative overflow-hidden transition-all"
               style={{
-                maxWidth: isWhisper ? '84%' : isChronicle ? '720px' : '100%',
-                marginLeft: isWhisper && isUser ? 'auto' : isChronicle ? 'auto' : undefined,
-                marginRight: isWhisper && !isUser ? 'auto' : isChronicle ? 'auto' : undefined,
-                padding: isChronicle ? '18px 22px' : isHud ? '16px 18px' : '14px 16px',
-                borderRadius: isFlux
-                  ? '0px'
-                  : isHud
-                    ? isUser
-                      ? '16px 4px 16px 4px'
-                      : '4px 16px 4px 16px'
-                    : isWhisper
-                      ? isUser
-                        ? '14px 14px 4px 14px'
-                        : '14px 14px 14px 4px'
-                      : '14px',
-                backgroundColor: `rgba(${rgb}, ${alpha.toFixed(2)})`,
-                border: isFlux ? 'none' : `1px solid ${theme.borderSubtle}`,
-                borderBottom: isFlux ? `1px solid ${theme.borderSubtle}` : undefined,
+                maxWidth: isTide ? '82%' : isHush ? '760px' : '100%',
+                marginLeft: isTide && isUser ? 'auto' : isHush ? 'auto' : undefined,
+                marginRight: isTide && !isUser ? 'auto' : isHush ? 'auto' : undefined,
+                padding: cardPadding,
+                borderRadius: cardRadius,
+                background: `linear-gradient(135deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0) 42%), rgba(${rgb}, ${comfort.bubbleOpacity.toFixed(
+                  2
+                )})`,
+                border: `1px solid ${theme.borderSubtle}`,
                 backdropFilter: `blur(${comfort.blurStrength}px)`,
-                boxShadow: isFlux ? 'none' : 'inset 0 1px 0 rgba(255,255,255,0.04)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 28px rgba(0,0,0,0.18)',
               }}
             >
               {/* CSS Corner Bracket Ornaments */}
-              {comfort.showCornerOrnaments && !isFlux && (
+              {comfort.showCornerOrnaments && (
                 <>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t-[1.5px] border-l-[1.5px] rounded-tl-[2px] opacity-70"
+                    className="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t-[1.5px] border-l-[1.5px] rounded-tl-[3px] opacity-70 z-10"
                     style={{ borderColor: cornerAccent }}
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b-[1.5px] border-r-[1.5px] rounded-br-[2px] opacity-70"
+                    className="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b-[1.5px] border-r-[1.5px] rounded-br-[3px] opacity-70 z-10"
                     style={{ borderColor: cornerAccent }}
                   />
                 </>
               )}
 
-              <div className="flex items-start gap-3.5">
-                {/* Avatar */}
+              <div
+                className={`flex ${isRipple ? 'items-stretch' : 'items-start'} ${
+                  isTide && isUser ? 'flex-row-reverse' : ''
+                } gap-4`}
+              >
+                {/* Portrait / Avatar */}
                 <div className="shrink-0">
                   {(isUser ? !userImgError : !botImgError) ? (
                     <img
@@ -497,17 +464,16 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
                       alt={authorDisplay}
                       referrerPolicy="no-referrer"
                       onError={() => (isUser ? setUserImgError(true) : setBotImgError(true))}
-                      className="w-11 h-11 object-cover border"
+                      className="object-cover border"
                       style={{
-                        borderRadius: avatarRadius,
                         borderColor: cornerAccent,
+                        ...avatarStyle,
                       }}
                     />
                   ) : (
                     <div
-                      className="w-11 h-11 flex items-center justify-center border text-xs font-semibold"
+                      className="w-16 h-24 flex items-center justify-center border text-xs font-semibold rounded-xl"
                       style={{
-                        borderRadius: avatarRadius,
                         backgroundColor: `rgba(${theme.bgRgb}, 0.7)`,
                         borderColor: cornerAccent,
                         color: cornerAccent,
@@ -519,7 +485,7 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
                 </div>
 
                 {/* Message block */}
-                <div className="flex-1 min-w-0">
+                <div className={`flex-1 min-w-0 ${isRipple ? 'p-4' : ''}`}>
                   <div
                     className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b"
                     style={{ borderColor: 'rgba(255,255,255,0.06)' }}
@@ -528,14 +494,6 @@ export const SillyTavernPreview: React.FC<SillyTavernPreviewProps> = ({
                       <span className="text-sm font-semibold truncate" style={{ color: cornerAccent }}>
                         {authorDisplay}
                       </span>
-                      {isHud && (
-                        <span
-                          className="text-[10px] font-mono tracking-wider opacity-70"
-                          style={{ color: theme.textSecondary }}
-                        >
-                          · {isUser ? 'PERSONA' : 'BOT'}
-                        </span>
-                      )}
                       <span className="text-[11px] font-mono" style={{ color: theme.textSecondary }}>
                         {msg.timestamp}
                       </span>

@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Astoria Eye-Comfort Theme — Full SillyTavern HUD & UI Theme
-   Inspiré de MoonlitEchoesTheme · HTML HUD + Ornements CSS + Transparence réelle
+   Astoria Eye-Comfort Theme — Full SillyTavern Extension
+   Inspiré de MoonlitEchoesTheme · Grands Portraits Visual Novel, Transparence & Yeux Doux
    ========================================================================== */
 
 :root {
-  --astoria-bg-dim: 0.14;
-  --astoria-bubble-alpha: 0.46;
-  --astoria-panel-alpha: 0.70;
-  --astoria-warmth: 6%;
+  --astoria-bg-dim: 0.00;
+  --astoria-bubble-alpha: 0.42;
+  --astoria-panel-alpha: 0.66;
+  --astoria-warmth: 4%;
   --astoria-font-size: 15.5px;
   --astoria-line-height: 1.7;
   --astoria-blur: 8px;
@@ -141,7 +141,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. FOND D'ÉCRAN SILLYTAVERN TOUJOURS VISIBLE & ZERO DOUBLE-VOILE
+   1. FOND D'ÉCRAN SILLYTAVERN 100% INTACT & ZERO BOX QUI RÉDUIT LA VISIBILITÉ
    -------------------------------------------------------------------------- */
 html {
   background-color: var(--astoria-base) !important;
@@ -150,9 +150,15 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-body {
+body,
+#sheld,
+#chat,
+#chat_wrapper,
+#form_sheld {
+  background: transparent !important;
   background-color: transparent !important;
-  color: var(--astoria-text) !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 #bg1,
@@ -179,21 +185,21 @@ html.astoria-bundled-bg #bg_custom {
 }
 
 /* --------------------------------------------------------------------------
-   2. BARRE SUPÉRIEURE FLOTTANTE & TIROIRS DE NAVIGATION
+   2. BARRE SUPÉRIEURE & TIROIRS LATÉRAUX GLASSMORPHIQUES
    -------------------------------------------------------------------------- */
 #top-bar {
   background: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha)) !important;
   backdrop-filter: blur(var(--astoria-blur)) !important;
   -webkit-backdrop-filter: blur(var(--astoria-blur)) !important;
   border-bottom: 1px solid var(--astoria-border) !important;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
 }
 
 #top-settings-holder .drawer-icon {
   color: var(--astoria-text-muted) !important;
   border: 1px solid transparent;
-  border-radius: 9px;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  border-radius: 10px;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
 #top-settings-holder .drawer-icon:hover,
@@ -201,6 +207,7 @@ html.astoria-bundled-bg #bg_custom {
   color: var(--astoria-accent) !important;
   background: var(--astoria-accent-soft) !important;
   border-color: var(--astoria-border);
+  transform: translateY(-1px);
 }
 
 .drawer-content,
@@ -209,12 +216,12 @@ html.astoria-bundled-bg #bg_custom {
 #character_popup,
 #shadow_popup {
   background: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha)) !important;
-  backdrop-filter: blur(calc(var(--astoria-blur) + 4px)) !important;
-  -webkit-backdrop-filter: blur(calc(var(--astoria-blur) + 4px)) !important;
+  backdrop-filter: blur(calc(var(--astoria-blur) + 5px)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--astoria-blur) + 5px)) !important;
   border: 1px solid var(--astoria-border) !important;
   color: var(--astoria-text) !important;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45) !important;
-  border-radius: 14px !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  border-radius: 16px !important;
 }
 
 .drawer-header,
@@ -225,185 +232,98 @@ html.astoria-bundled-bg #bg_custom {
 }
 
 /* --------------------------------------------------------------------------
-   3. HUD ORBITAL HTML (#astoria-orbital-hud) INJECTÉ EN HAUT DU CHAT
+   3. ZONE DE CHAT, BOX GLASSMORPHIQUES & ORNEMENTS D'ANGLES
    -------------------------------------------------------------------------- */
-#sheld,
-#chat_wrapper,
-#form_sheld {
-  background: transparent !important;
-  border: none !important;
-}
-
 #sheld {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
-#astoria-orbital-hud {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
-  margin: 8px 14px 4px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha));
-  backdrop-filter: blur(var(--astoria-blur));
-  -webkit-backdrop-filter: blur(var(--astoria-blur));
-  border: 1px solid var(--astoria-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  font-size: 12px;
-  color: var(--astoria-text);
-  position: relative;
-  z-index: 3;
-}
-
-.astoria-hud-pair {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 600;
-}
-
-.astoria-hud-bot {
-  color: var(--astoria-bot-accent);
-}
-
-.astoria-hud-sep {
-  color: var(--astoria-text-muted);
-  opacity: 0.7;
-}
-
-.astoria-hud-user {
-  color: var(--astoria-user-accent);
-}
-
-.astoria-hud-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.astoria-hud-swatches {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.astoria-hud-swatches button {
-  width: 15px;
-  height: 15px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  cursor: pointer;
-  padding: 0;
-  transition: transform 150ms ease, border-color 150ms ease;
-}
-
-.astoria-hud-swatches button[data-astoria-pick-theme="nebula"] { background: #6e9bc4; }
-.astoria-hud-swatches button[data-astoria-pick-theme="amber"] { background: #c78e65; }
-.astoria-hud-swatches button[data-astoria-pick-theme="crimson"] { background: #c27e93; }
-.astoria-hud-swatches button[data-astoria-pick-theme="emerald"] { background: #6ba696; }
-
-.astoria-hud-swatches button.is-active,
-.astoria-hud-swatches button:hover {
-  transform: scale(1.18);
-  border-color: #f0f4ff;
-}
-
-#astoria-hud-layout {
-  background: rgba(8, 10, 16, 0.55);
-  border: 1px solid var(--astoria-border);
-  color: var(--astoria-text);
-  border-radius: 8px;
-  padding: 3px 8px;
-  font-size: 11px;
-}
-
-.astoria-hud-alpha-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--astoria-text-muted);
-  font-size: 11px;
-}
-
-.astoria-hud-alpha-wrap input[type="range"] {
-  width: 68px;
-  accent-color: var(--astoria-accent);
-}
-
-/* --------------------------------------------------------------------------
-   4. ZONE DE CHAT (#chat), BOX TRANSPARENTES & ORNEMENTS CSS D'ANGLES
-   -------------------------------------------------------------------------- */
 #chat {
-  background: transparent !important;
-  border: none !important;
-  padding: 12px 14px 28px !important;
+  padding: 16px 14px 30px !important;
   scrollbar-width: thin;
   scrollbar-color: var(--astoria-border) transparent;
 }
 
 #chat .mes {
   position: relative;
-  margin: 0 0 14px 0 !important;
-  padding: 16px 18px !important;
-  border-radius: 14px !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 0 16px 0 !important;
+  padding: 16px 20px !important;
+  border-radius: 16px !important;
   border: 1px solid var(--astoria-border) !important;
-  background: rgba(var(--astoria-base-rgb), var(--astoria-bubble-alpha)) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 42%),
+    rgba(var(--astoria-base-rgb), var(--astoria-bubble-alpha)) !important;
   backdrop-filter: blur(var(--astoria-blur)) !important;
   -webkit-backdrop-filter: blur(var(--astoria-blur)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.22);
-  transition: border-color 180ms ease, background-color 180ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.2);
+  overflow: visible !important;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+#chat .mes > .swipe_left,
+#chat .mes > .swipe_right {
+  flex: 0 0 auto;
+}
+
+#chat .mes > :not(.mesAvatarWrapper):not(.mes_block):not(.swipe_left):not(.swipe_right):not(.lastInContext) {
+  flex: 1 0 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
 }
 
 #chat .mes[is_user="true"] {
-  background: rgba(var(--astoria-user-rgb), var(--astoria-bubble-alpha)) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 42%),
+    rgba(var(--astoria-user-rgb), var(--astoria-bubble-alpha)) !important;
   border-color: color-mix(in srgb, var(--astoria-user-accent) 34%, transparent) !important;
 }
 
 #chat .mes[is_user="false"]:not([is_system="true"]) {
-  background: rgba(var(--astoria-base-rgb), var(--astoria-bubble-alpha)) !important;
   border-color: color-mix(in srgb, var(--astoria-bot-accent) 26%, transparent) !important;
 }
 
 #chat .mes[is_system="true"] {
-  background: rgba(var(--astoria-base-rgb), calc(var(--astoria-bubble-alpha) * 0.85)) !important;
+  background: rgba(var(--astoria-base-rgb), calc(var(--astoria-bubble-alpha) * 0.8)) !important;
   border-style: dashed !important;
   color: var(--astoria-text-muted) !important;
 }
 
-/* Ornements CSS d'angles (Corner Brackets) */
+/* Ornements CSS d'angles subtils */
 :root[data-astoria-ornaments="on"] #chat .mes::before,
 :root[data-astoria-ornaments="on"] #chat .mes::after,
 :root[data-astoria-ornaments="on"] #send_form::before,
 :root[data-astoria-ornaments="on"] #send_form::after {
   content: "";
   position: absolute;
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.72;
+  z-index: 2;
 }
 
 :root[data-astoria-ornaments="on"] #chat .mes::before,
 :root[data-astoria-ornaments="on"] #send_form::before {
-  top: 6px;
-  left: 6px;
+  top: 7px;
+  left: 7px;
   border-top: 1.5px solid var(--astoria-accent);
   border-left: 1.5px solid var(--astoria-accent);
-  border-top-left-radius: 3px;
+  border-top-left-radius: 4px;
 }
 
 :root[data-astoria-ornaments="on"] #chat .mes::after,
 :root[data-astoria-ornaments="on"] #send_form::after {
-  bottom: 6px;
-  right: 6px;
+  bottom: 7px;
+  right: 7px;
   border-bottom: 1.5px solid var(--astoria-accent);
   border-right: 1.5px solid var(--astoria-accent);
-  border-bottom-right-radius: 3px;
+  border-bottom-right-radius: 4px;
 }
 
 :root[data-astoria-ornaments="on"] #chat .mes[is_user="true"]::before,
@@ -416,13 +336,20 @@ html.astoria-bundled-bg #bg_custom {
   border-color: var(--astoria-bot-accent);
 }
 
-/* --- Avatars --- */
+/* --------------------------------------------------------------------------
+   4. LES 5 STYLES MOONLIT-ECHOES : ECHO, WHISPER, RIPPLE, TIDE, HUSH
+   -------------------------------------------------------------------------- */
+
+/* --- Base Avatars --- */
+#chat .mes .mesAvatarWrapper {
+  flex-shrink: 0;
+}
+
 #chat .mes .avatar img,
 .avatar img {
-  border-radius: 12px !important;
+  object-fit: cover !important;
   border: 1.5px solid var(--astoria-border) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 #chat .mes[is_user="true"] .avatar img {
@@ -433,11 +360,128 @@ html.astoria-bundled-bg #bg_custom {
   border-color: var(--astoria-bot-accent) !important;
 }
 
-/* --- Noms, Badges de rôle & Actions --- */
+/* 4A. ECHO : Grands portraits verticaux Visual Novel avec fondu doux */
+:root[data-astoria-layout="echo"] #chat .mes .avatar {
+  width: 108px !important;
+  height: 168px !important;
+}
+
+:root[data-astoria-layout="echo"] #chat .mes .avatar img {
+  width: 108px !important;
+  height: 168px !important;
+  border-radius: 12px !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+}
+
+/* 4B. WHISPER : Portrait en coin subtilement fondu dans la carte */
+:root[data-astoria-layout="whisper"] #chat .mes {
+  padding-left: 18px !important;
+}
+
+:root[data-astoria-layout="whisper"] #chat .mes .avatar {
+  width: 96px !important;
+  height: 128px !important;
+  margin: -16px 4px 0 -18px !important;
+}
+
+:root[data-astoria-layout="whisper"] #chat .mes .avatar img {
+  width: 96px !important;
+  height: 128px !important;
+  border: none !important;
+  border-radius: 14px 0 0 0 !important;
+  -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 36%, rgba(0, 0, 0, 0) 96%);
+  mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 36%, rgba(0, 0, 0, 0) 96%);
+}
+
+/* 4C. RIPPLE : Colonne portrait pleine hauteur côté carte */
+:root[data-astoria-layout="ripple"] #chat .mes {
+  padding: 0 !important;
+  align-items: stretch !important;
+}
+
+:root[data-astoria-layout="ripple"] #chat .mes .mesAvatarWrapper {
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+}
+
+:root[data-astoria-layout="ripple"] #chat .mes .avatar {
+  width: 118px !important;
+  height: auto !important;
+  min-height: 170px !important;
+}
+
+:root[data-astoria-layout="ripple"] #chat .mes .avatar img {
+  width: 118px !important;
+  height: 100% !important;
+  min-height: 170px !important;
+  border: none !important;
+  border-right: 1px solid var(--astoria-border) !important;
+  border-radius: 15px 0 0 15px !important;
+}
+
+:root[data-astoria-layout="ripple"] #chat .mes .mes_block {
+  padding: 16px 20px !important;
+}
+
+:root[data-astoria-layout="ripple"] #chat .mes > :not(.mesAvatarWrapper):not(.mes_block):not(.swipe_left):not(.swipe_right):not(.lastInContext) {
+  padding: 0 20px 16px !important;
+}
+
+/* 4D. TIDE : Bulles RP asymétriques droite/gauche */
+:root[data-astoria-layout="tide"] #chat .mes {
+  max-width: 82% !important;
+}
+
+:root[data-astoria-layout="tide"] #chat .mes[is_user="true"] {
+  margin-left: auto !important;
+  flex-direction: row-reverse;
+  border-bottom-right-radius: 4px !important;
+}
+
+:root[data-astoria-layout="tide"] #chat .mes[is_user="false"] {
+  margin-right: auto !important;
+  border-bottom-left-radius: 4px !important;
+}
+
+:root[data-astoria-layout="tide"] #chat .mes .avatar,
+:root[data-astoria-layout="tide"] #chat .mes .avatar img {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50% !important;
+}
+
+/* 4E. HUSH : Lecture roman centrée épurée */
+:root[data-astoria-layout="hush"] #chat .mes {
+  max-width: 800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 20px 26px !important;
+}
+
+:root[data-astoria-layout="hush"] #chat .mes .avatar,
+:root[data-astoria-layout="hush"] #chat .mes .avatar img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 8px !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. EN-TÊTE MESSAGE, ACTIONS, SWIPES & TYPOGRAPHIE RP
+   -------------------------------------------------------------------------- */
+#chat .mes .mes_block {
+  flex: 1 1 0%;
+  min-width: 180px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 #chat .mes .ch_name {
-  margin-bottom: 6px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 #chat .mes .name_text {
@@ -485,7 +529,6 @@ html.astoria-bundled-bg #bg_custom {
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Typographie RP, Dialogues & Comms Sci-Fi [...] --- */
 #chat .mes .mes_text {
   font-size: var(--astoria-font-size) !important;
   line-height: var(--astoria-line-height) !important;
@@ -504,12 +547,53 @@ html.astoria-bundled-bg #bg_custom {
   font-weight: 500;
 }
 
-:root[data-astoria-dialogue="enhanced"] #chat .mes .mes_text .astoria-comm {
-  color: var(--astoria-accent) !important;
-  background: var(--astoria-accent-soft);
-  padding: 1px 6px;
-  border-radius: 5px;
-  font-size: 0.94em;
+/* Protection complète des images et médias générés dans les messages (Opus Pro, /sd, etc.) */
+#chat .mes .mes_media_wrapper:not(:empty) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 100% !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#chat .mes .mes_img_container,
+#chat .mes .mes_video_container {
+  display: inline-flex !important;
+  flex-direction: column;
+  position: relative;
+  width: auto;
+  max-width: 100% !important;
+  height: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+#chat .mes .mes_img,
+#chat .mes .mes_img_container img,
+#chat .mes .mes_media_wrapper img,
+#chat .mes .mes_text img:not(.emoji),
+#chat .mes .mes_block img:not(.emoji):not(.avatar img),
+#chat .mes > img:not(.avatar img),
+#chat .mes [class*="opus"] img,
+#chat .mes [class*="image"] img {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 1;
+  max-width: 100% !important;
+  max-height: 75vh;
+  width: auto;
+  height: auto !important;
+  margin-top: 8px;
+  border-radius: 10px;
+  object-fit: contain;
 }
 
 #chat .mes .mes_text strong {
@@ -534,76 +618,7 @@ html.astoria-bundled-bg #bg_custom {
 }
 
 /* --------------------------------------------------------------------------
-   5. 5 MISES EN PAGE DES MESSAGES (CYBER-HUD, MURMURE, ÉCHO, CHRONIQUE, FLUX)
-   -------------------------------------------------------------------------- */
-
-/* 5A. Cyber-HUD : coins biseautés & tags de rôle discrets */
-:root[data-astoria-layout="hud"] #chat .mes {
-  border-radius: 4px 16px 4px 16px !important;
-  padding: 18px 20px !important;
-}
-
-:root[data-astoria-layout="hud"] #chat .mes[is_user="true"] {
-  border-radius: 16px 4px 16px 4px !important;
-}
-
-:root[data-astoria-layout="hud"] #chat .mes[is_false]::after,
-:root[data-astoria-layout="hud"] #chat .mes[is_user="false"] .name_text::after {
-  content: " · BOT";
-  font-size: 0.72em;
-  opacity: 0.65;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-
-:root[data-astoria-layout="hud"] #chat .mes[is_user="true"] .name_text::after {
-  content: " · PERSONA";
-  font-size: 0.72em;
-  opacity: 0.65;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-
-/* 5B. Murmure : bulles asymétriques droite/gauche */
-:root[data-astoria-layout="whisper"] #chat .mes {
-  max-width: 84% !important;
-}
-
-:root[data-astoria-layout="whisper"] #chat .mes[is_user="true"] {
-  margin-left: auto !important;
-  flex-direction: row-reverse;
-  border-bottom-right-radius: 4px !important;
-}
-
-:root[data-astoria-layout="whisper"] #chat .mes[is_user="true"] .mes_block {
-  text-align: left;
-}
-
-:root[data-astoria-layout="whisper"] #chat .mes[is_user="false"] {
-  margin-right: auto !important;
-  border-bottom-left-radius: 4px !important;
-}
-
-/* 5C. Chronique : roman centré */
-:root[data-astoria-layout="chronicle"] #chat .mes {
-  max-width: 780px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding: 20px 26px !important;
-  border-radius: 10px !important;
-}
-
-/* 5D. Flux : minimaliste avec séparateur */
-:root[data-astoria-layout="flux"] #chat .mes {
-  background: rgba(var(--astoria-base-rgb), calc(var(--astoria-bubble-alpha) * 0.6)) !important;
-  border: none !important;
-  border-bottom: 1px solid var(--astoria-border) !important;
-  border-radius: 0 !important;
-  margin-bottom: 2px !important;
-}
-
-/* --------------------------------------------------------------------------
-   6. COMPOSER FLOTTANT (#send_form) & INTERFACE COMPLÈTE SILLYTAVERN
+   6. FICHES PERSONNAGES, LOREBOOK, ZONE DE SAISIE & MODALES
    -------------------------------------------------------------------------- */
 #send_form {
   position: relative;
@@ -614,7 +629,7 @@ html.astoria-bundled-bg #bg_custom {
   border-radius: 16px !important;
   padding: 8px 12px !important;
   margin-bottom: 10px !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 #send_textarea {
@@ -649,17 +664,18 @@ html.astoria-bundled-bg #bg_custom {
 .bogus_folder_select,
 .world_entry,
 .list-group-item {
-  background: rgba(var(--astoria-base-rgb), 0.65) !important;
+  background: rgba(var(--astoria-base-rgb), 0.62) !important;
   border: 1px solid var(--astoria-border) !important;
-  border-radius: 11px !important;
+  border-radius: 12px !important;
   color: var(--astoria-text) !important;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
 .character_select:hover,
 .world_entry:hover {
-  background: rgba(var(--astoria-base-rgb), 0.85) !important;
+  background: rgba(var(--astoria-base-rgb), 0.84) !important;
   border-color: var(--astoria-accent) !important;
+  transform: translateY(-1px);
 }
 
 .character_select.is_fav .ch_name {
@@ -810,11 +826,23 @@ select.text_pole:focus {
 
 @media (max-width: 768px) {
   #chat .mes {
-    padding: 12px 14px !important;
+    padding: 13px 14px !important;
+    gap: 12px !important;
     max-width: 100% !important;
   }
-  #astoria-orbital-hud {
-    margin: 6px 10px 2px;
-    padding: 8px 10px;
+  :root[data-astoria-layout="echo"] #chat .mes .avatar,
+  :root[data-astoria-layout="echo"] #chat .mes .avatar img {
+    width: 78px !important;
+    height: 124px !important;
+  }
+  :root[data-astoria-layout="whisper"] #chat .mes .avatar,
+  :root[data-astoria-layout="whisper"] #chat .mes .avatar img {
+    width: 74px !important;
+    height: 104px !important;
+  }
+  :root[data-astoria-layout="ripple"] #chat .mes .avatar,
+  :root[data-astoria-layout="ripple"] #chat .mes .avatar img {
+    width: 82px !important;
+    min-height: 130px !important;
   }
 }

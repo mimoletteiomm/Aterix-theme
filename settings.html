@@ -1,7 +1,7 @@
 <div id="astoria-theme-settings" class="astoria-settings-panel">
   <div class="inline-drawer">
     <div class="inline-drawer-toggle inline-drawer-header">
-      <b>Astoria Theme · HUD &amp; Confort Visuel</b>
+      <b>Astoria Theme · Portraits &amp; Confort Visuel</b>
       <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
     </div>
     <div class="inline-drawer-content">
@@ -24,25 +24,21 @@
       </div>
 
       <div class="astoria-panel-section">
-        <div class="astoria-section-title">2. Architecture &amp; Ornements HTML/CSS</div>
+        <div class="astoria-section-title">2. Style des portraits &amp; messages RP</div>
         <div class="astoria-setting-group">
-          <label for="astoria-layout-select">Mise en page des messages</label>
+          <label for="astoria-layout-select">Mise en page (commandes : /echostyle, /whisperstyle...)</label>
           <select id="astoria-layout-select" class="text_pole">
-            <option value="hud">Cyber-HUD (Sci-Fi · Coins biseautés)</option>
-            <option value="whisper">Murmure (Bulles RP droite/gauche)</option>
-            <option value="echo">Écho (Cartes douces)</option>
-            <option value="chronicle">Chronique (Roman centré)</option>
-            <option value="flux">Flux (Minimaliste continu)</option>
+            <option value="echo">Écho (Grand Portrait Visual Novel)</option>
+            <option value="whisper">Whisper (Portrait fondu en coin)</option>
+            <option value="ripple">Ripple (Colonne portrait pleine hauteur)</option>
+            <option value="tide">Tide (Bulles RP droite/gauche)</option>
+            <option value="hush">Hush (Roman épuré sans grand portrait)</option>
           </select>
         </div>
         <div class="astoria-setting-checkboxes">
           <label class="checkbox_label">
-            <input id="astoria-orbital-hud" type="checkbox" />
-            <span>Afficher la barre HUD Orbitale en haut du chat</span>
-          </label>
-          <label class="checkbox_label">
             <input id="astoria-corner-ornaments" type="checkbox" />
-            <span>Ornements d'angles CSS (cadres techniques)</span>
+            <span>Ornements d'angles CSS (cadres sci-fi délicats)</span>
           </label>
         </div>
       </div>
@@ -51,13 +47,13 @@
         <div class="astoria-section-title">3. Transparence &amp; Background</div>
         <div class="astoria-setting-group">
           <label for="astoria-bubble-alpha">
-            Opacité des box de chat (<span id="astoria-bubble-alpha-val">46</span>%)
+            Opacité des box de chat (<span id="astoria-bubble-alpha-val">42</span>%)
           </label>
           <input id="astoria-bubble-alpha" type="range" min="10" max="90" step="1" class="neo-range-slider" />
         </div>
         <div class="astoria-setting-group">
           <label for="astoria-bg-dim">
-            Voile d'assombrissement du fond (<span id="astoria-bg-dim-val">14</span>%)
+            Voile sur le fond (<span id="astoria-bg-dim-val">0</span>%)
           </label>
           <input id="astoria-bg-dim" type="range" min="0" max="85" step="1" class="neo-range-slider" />
         </div>
@@ -76,10 +72,10 @@
       </div>
 
       <div class="astoria-panel-section">
-        <div class="astoria-section-title">4. Confort yeux sensibles &amp; RP</div>
+        <div class="astoria-section-title">4. Confort yeux sensibles &amp; Typographie RP</div>
         <div class="astoria-setting-group">
           <label for="astoria-warmth">
-            Filtre anti-lumière bleue (<span id="astoria-warmth-val">6</span>%)
+            Filtre anti-lumière bleue (<span id="astoria-warmth-val">4</span>%)
           </label>
           <input id="astoria-warmth" type="range" min="0" max="30" step="1" class="neo-range-slider" />
         </div>
@@ -92,7 +88,7 @@
         <div class="astoria-setting-checkboxes">
           <label class="checkbox_label">
             <input id="astoria-dialogue-highlight" type="checkbox" />
-            <span>Contraste doux dialogues / narration / comms [...]</span>
+            <span>Contraste doux dialogues / narration / citations</span>
           </label>
         </div>
       </div>

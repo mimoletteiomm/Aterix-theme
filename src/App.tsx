@@ -26,7 +26,7 @@ const PREFS_KEY = 'astoria_studio_prefs_v1';
 const DEFAULT_META: ExtensionMeta = {
   extensionName: 'Astoria Eye-Comfort Theme',
   author: 'Astoria Studio',
-  version: '1.0.0',
+  version: '1.2.1',
   homePage: '',
   botName: 'Commandant Kael',
   personaName: 'Ren',
@@ -35,7 +35,7 @@ const DEFAULT_META: ExtensionMeta = {
 export default function App() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
   const [activeTheme, setActiveTheme] = useState<ThemeId>('nebula');
-  const [activeLayout, setActiveLayout] = useState<ChatLayoutId>('hud');
+  const [activeLayout, setActiveLayout] = useState<ChatLayoutId>('echo');
   const [comfort, setComfort] = useState<ComfortSettings>(DEFAULT_COMFORT);
   const [meta, setMeta] = useState<ExtensionMeta>(DEFAULT_META);
   const [customThemes, setCustomThemes] = useState<Record<ThemeId, ThemePalette>>(THEME_PRESETS);
@@ -54,7 +54,12 @@ export default function App() {
       if (parsed.activeTheme && THEME_PRESETS[parsed.activeTheme as ThemeId]) {
         setActiveTheme(parsed.activeTheme);
       }
-      if (parsed.activeLayout) setActiveLayout(parsed.activeLayout);
+      if (
+        parsed.activeLayout &&
+        ['echo', 'whisper', 'ripple', 'tide', 'hush'].includes(parsed.activeLayout)
+      ) {
+        setActiveLayout(parsed.activeLayout);
+      }
       if (parsed.comfort) setComfort({ ...DEFAULT_COMFORT, ...parsed.comfort });
       if (parsed.meta) setMeta({ ...DEFAULT_META, ...parsed.meta });
     } catch {
@@ -105,7 +110,7 @@ export default function App() {
 
   const handleResetDefaults = () => {
     setActiveTheme('nebula');
-    setActiveLayout('hud');
+    setActiveLayout('echo');
     setComfort(DEFAULT_COMFORT);
     setMeta(DEFAULT_META);
     setCustomThemes(THEME_PRESETS);
@@ -433,18 +438,6 @@ export default function App() {
                     <label className="flex items-center gap-2 text-[#B8C0D4] cursor-pointer">
                       <input
                         type="checkbox"
-                        checked={comfort.showOrbitalHud}
-                        onChange={(e) =>
-                          setComfort((c) => ({ ...c, showOrbitalHud: e.target.checked }))
-                        }
-                        className="rounded accent-[#6E9BC4]"
-                      />
-                      <span>Barre HUD Orbitale HTML en haut du chat</span>
-                    </label>
-
-                    <label className="flex items-center gap-2 text-[#B8C0D4] cursor-pointer">
-                      <input
-                        type="checkbox"
                         checked={comfort.showCornerOrnaments}
                         onChange={(e) =>
                           setComfort((c) => ({ ...c, showCornerOrnaments: e.target.checked }))
@@ -563,11 +556,6 @@ export default function App() {
                 meta={meta}
                 botAvatarUrl={botAvatarUrl}
                 userAvatarUrl={userAvatarUrl}
-                onSelectTheme={setActiveTheme}
-                onSelectLayout={setActiveLayout}
-                onChangeBubbleOpacity={(opacity) =>
-                  setComfort((c) => ({ ...c, bubbleOpacity: opacity }))
-                }
               />
             </section>
           </div>
