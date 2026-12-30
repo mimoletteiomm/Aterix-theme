@@ -35,7 +35,7 @@ const DEFAULT_META: ExtensionMeta = {
 export default function App() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
   const [activeTheme, setActiveTheme] = useState<ThemeId>('nebula');
-  const [activeLayout, setActiveLayout] = useState<ChatLayoutId>('whisper');
+  const [activeLayout, setActiveLayout] = useState<ChatLayoutId>('hud');
   const [comfort, setComfort] = useState<ComfortSettings>(DEFAULT_COMFORT);
   const [meta, setMeta] = useState<ExtensionMeta>(DEFAULT_META);
   const [customThemes, setCustomThemes] = useState<Record<ThemeId, ThemePalette>>(THEME_PRESETS);
@@ -105,7 +105,7 @@ export default function App() {
 
   const handleResetDefaults = () => {
     setActiveTheme('nebula');
-    setActiveLayout('whisper');
+    setActiveLayout('hud');
     setComfort(DEFAULT_COMFORT);
     setMeta(DEFAULT_META);
     setCustomThemes(THEME_PRESETS);
@@ -327,15 +327,15 @@ export default function App() {
 
                   <div>
                     <div className="flex justify-between text-[#949DB5] mb-1">
-                      <span>Opacité des bulles (laisse voir le fond)</span>
+                      <span>Opacité des box de chat (10% = ultra-transparent)</span>
                       <span className="font-mono text-[#DCE0EC]">
                         {Math.round(comfort.bubbleOpacity * 100)}%
                       </span>
                     </div>
                     <input
                       type="range"
-                      min={0.35}
-                      max={0.95}
+                      min={0.1}
+                      max={0.9}
                       step={0.02}
                       value={comfort.bubbleOpacity}
                       onChange={(e) =>
@@ -428,6 +428,30 @@ export default function App() {
                         className="rounded accent-[#6E9BC4]"
                       />
                       <span>Contraste doux entre narration et dialogues</span>
+                    </label>
+
+                    <label className="flex items-center gap-2 text-[#B8C0D4] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={comfort.showOrbitalHud}
+                        onChange={(e) =>
+                          setComfort((c) => ({ ...c, showOrbitalHud: e.target.checked }))
+                        }
+                        className="rounded accent-[#6E9BC4]"
+                      />
+                      <span>Barre HUD Orbitale HTML en haut du chat</span>
+                    </label>
+
+                    <label className="flex items-center gap-2 text-[#B8C0D4] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={comfort.showCornerOrnaments}
+                        onChange={(e) =>
+                          setComfort((c) => ({ ...c, showCornerOrnaments: e.target.checked }))
+                        }
+                        className="rounded accent-[#6E9BC4]"
+                      />
+                      <span>Ornements d&apos;angles CSS (cadres sci-fi)</span>
                     </label>
 
                     <label className="flex items-center gap-2 text-[#B8C0D4] cursor-pointer">
@@ -539,6 +563,11 @@ export default function App() {
                 meta={meta}
                 botAvatarUrl={botAvatarUrl}
                 userAvatarUrl={userAvatarUrl}
+                onSelectTheme={setActiveTheme}
+                onSelectLayout={setActiveLayout}
+                onChangeBubbleOpacity={(opacity) =>
+                  setComfort((c) => ({ ...c, bubbleOpacity: opacity }))
+                }
               />
             </section>
           </div>

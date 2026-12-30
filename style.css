@@ -1,151 +1,147 @@
 /* ==========================================================================
-   Astoria Eye-Comfort Theme — SillyTavern Full UI Theme
-   Inspiré de MoonlitEchoesTheme · Optimisé yeux sensibles, Anime & Sci-Fi RP
+   Astoria Eye-Comfort Theme — Full SillyTavern HUD & UI Theme
+   Inspiré de MoonlitEchoesTheme · HTML HUD + Ornements CSS + Transparence réelle
    ========================================================================== */
 
 :root {
-  --astoria-bg-dim: 0.22;
-  --astoria-bubble-alpha: 76%;
+  --astoria-bg-dim: 0.14;
+  --astoria-bubble-alpha: 0.46;
+  --astoria-panel-alpha: 0.70;
   --astoria-warmth: 6%;
   --astoria-font-size: 15.5px;
   --astoria-line-height: 1.7;
-  --astoria-blur: 10px;
+  --astoria-blur: 8px;
   --astoria-base: #0C0F17;
-  --astoria-surface: rgba(18, 23, 35, 0.84);
-  --astoria-surface-elevated: rgba(24, 30, 46, 0.92);
-  --astoria-user-bubble: rgba(28, 39, 58, 0.86);
-  --astoria-bot-bubble: rgba(18, 22, 34, 0.88);
-  --astoria-text: #D8DCE8;
-  --astoria-text-muted: #949DB5;
-  --astoria-narration: #B3BBD0;
-  --astoria-dialogue: #E6EAF5;
+  --astoria-base-rgb: 12, 15, 24;
+  --astoria-user-rgb: 22, 31, 50;
+  --astoria-surface: rgba(15, 20, 32, 0.72);
+  --astoria-surface-elevated: rgba(18, 24, 38, 0.82);
+  --astoria-text: #DDE2EE;
+  --astoria-text-muted: #98A2BA;
+  --astoria-narration: #B7C0D6;
+  --astoria-dialogue: #EDF1FA;
   --astoria-accent: #6E9BC4;
-  --astoria-accent-soft: rgba(110, 155, 196, 0.16);
+  --astoria-accent-soft: rgba(110, 155, 196, 0.18);
   --astoria-user-accent: #7CA8C8;
   --astoria-bot-accent: #A193C9;
-  --astoria-border: rgba(162, 178, 214, 0.12);
+  --astoria-border: rgba(162, 178, 214, 0.18);
 
-  /* Variables natives SillyTavern */
   --SmartThemeBodyColor: var(--astoria-text);
   --SmartThemeEmColor: var(--astoria-narration);
   --SmartThemeQuoteColor: var(--astoria-dialogue);
-  --SmartThemeBlurTintColor: var(--astoria-surface);
-  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBlurTintColor: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha));
+  --SmartThemeChatTintColor: rgba(0, 0, 0, 0);
   --SmartThemeBorderColor: var(--astoria-border);
-  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.35);
   --SmartThemeUnderlineColor: var(--astoria-accent);
 }
 
 :root[data-astoria-theme="nebula"] {
   --astoria-base: #0C0F17;
-  --astoria-surface: rgba(18, 23, 35, 0.84);
-  --astoria-surface-elevated: rgba(24, 30, 46, 0.92);
-  --astoria-user-bubble: rgba(28, 39, 58, 0.86);
-  --astoria-bot-bubble: rgba(18, 22, 34, 0.88);
-  --astoria-text: #D8DCE8;
-  --astoria-text-muted: #949DB5;
-  --astoria-narration: #B3BBD0;
-  --astoria-dialogue: #E6EAF5;
+  --astoria-base-rgb: 12, 15, 24;
+  --astoria-user-rgb: 22, 31, 50;
+  --astoria-surface: rgba(15, 20, 32, 0.72);
+  --astoria-surface-elevated: rgba(18, 24, 38, 0.82);
+  --astoria-text: #DDE2EE;
+  --astoria-text-muted: #98A2BA;
+  --astoria-narration: #B7C0D6;
+  --astoria-dialogue: #EDF1FA;
   --astoria-accent: #6E9BC4;
-  --astoria-accent-soft: rgba(110, 155, 196, 0.16);
+  --astoria-accent-soft: rgba(110, 155, 196, 0.18);
   --astoria-user-accent: #7CA8C8;
   --astoria-bot-accent: #A193C9;
-  --astoria-border: rgba(162, 178, 214, 0.12);
+  --astoria-border: rgba(162, 178, 214, 0.18);
 
-  /* Variables natives SillyTavern */
   --SmartThemeBodyColor: var(--astoria-text);
   --SmartThemeEmColor: var(--astoria-narration);
   --SmartThemeQuoteColor: var(--astoria-dialogue);
-  --SmartThemeBlurTintColor: var(--astoria-surface);
-  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBlurTintColor: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha));
+  --SmartThemeChatTintColor: rgba(0, 0, 0, 0);
   --SmartThemeBorderColor: var(--astoria-border);
-  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.35);
   --SmartThemeUnderlineColor: var(--astoria-accent);
 }
 
 :root[data-astoria-theme="amber"] {
   --astoria-base: #110F0E;
-  --astoria-surface: rgba(25, 22, 20, 0.86);
-  --astoria-surface-elevated: rgba(34, 29, 26, 0.94);
-  --astoria-user-bubble: rgba(42, 34, 29, 0.88);
-  --astoria-bot-bubble: rgba(24, 21, 19, 0.90);
-  --astoria-text: #DFD7CC;
-  --astoria-text-muted: #A3988B;
-  --astoria-narration: #BFB4A5;
-  --astoria-dialogue: #EFE6D8;
+  --astoria-base-rgb: 18, 15, 14;
+  --astoria-user-rgb: 34, 27, 22;
+  --astoria-surface: rgba(22, 19, 17, 0.74);
+  --astoria-surface-elevated: rgba(28, 23, 20, 0.84);
+  --astoria-text: #E3DCD1;
+  --astoria-text-muted: #A89C8E;
+  --astoria-narration: #C4B8A8;
+  --astoria-dialogue: #F2EADE;
   --astoria-accent: #C78E65;
-  --astoria-accent-soft: rgba(199, 142, 101, 0.16);
+  --astoria-accent-soft: rgba(199, 142, 101, 0.18);
   --astoria-user-accent: #D1A07A;
-  --astoria-bot-accent: #9FA897;
-  --astoria-border: rgba(220, 195, 170, 0.11);
+  --astoria-bot-accent: #A6B09D;
+  --astoria-border: rgba(220, 195, 170, 0.16);
 
-  /* Variables natives SillyTavern */
   --SmartThemeBodyColor: var(--astoria-text);
   --SmartThemeEmColor: var(--astoria-narration);
   --SmartThemeQuoteColor: var(--astoria-dialogue);
-  --SmartThemeBlurTintColor: var(--astoria-surface);
-  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBlurTintColor: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha));
+  --SmartThemeChatTintColor: rgba(0, 0, 0, 0);
   --SmartThemeBorderColor: var(--astoria-border);
-  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.35);
   --SmartThemeUnderlineColor: var(--astoria-accent);
 }
 
 :root[data-astoria-theme="crimson"] {
   --astoria-base: #120E14;
-  --astoria-surface: rgba(26, 20, 29, 0.85);
-  --astoria-surface-elevated: rgba(34, 26, 38, 0.93);
-  --astoria-user-bubble: rgba(44, 29, 43, 0.86);
-  --astoria-bot-bubble: rgba(24, 19, 28, 0.89);
-  --astoria-text: #E0D8DF;
-  --astoria-text-muted: #A493A3;
-  --astoria-narration: #C2B4C2;
-  --astoria-dialogue: #EFE4EE;
+  --astoria-base-rgb: 20, 14, 23;
+  --astoria-user-rgb: 36, 23, 35;
+  --astoria-surface: rgba(24, 18, 27, 0.74);
+  --astoria-surface-elevated: rgba(30, 22, 34, 0.84);
+  --astoria-text: #E4DCE3;
+  --astoria-text-muted: #A896A6;
+  --astoria-narration: #C6B8C6;
+  --astoria-dialogue: #F2E8F1;
   --astoria-accent: #C27E93;
-  --astoria-accent-soft: rgba(194, 126, 147, 0.16);
+  --astoria-accent-soft: rgba(194, 126, 147, 0.18);
   --astoria-user-accent: #C98A9D;
-  --astoria-bot-accent: #9B8FB8;
-  --astoria-border: rgba(218, 176, 194, 0.12);
+  --astoria-bot-accent: #A598C4;
+  --astoria-border: rgba(218, 176, 194, 0.17);
 
-  /* Variables natives SillyTavern */
   --SmartThemeBodyColor: var(--astoria-text);
   --SmartThemeEmColor: var(--astoria-narration);
   --SmartThemeQuoteColor: var(--astoria-dialogue);
-  --SmartThemeBlurTintColor: var(--astoria-surface);
-  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBlurTintColor: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha));
+  --SmartThemeChatTintColor: rgba(0, 0, 0, 0);
   --SmartThemeBorderColor: var(--astoria-border);
-  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.35);
   --SmartThemeUnderlineColor: var(--astoria-accent);
 }
 
 :root[data-astoria-theme="emerald"] {
   --astoria-base: #0C1211;
-  --astoria-surface: rgba(18, 27, 25, 0.85);
-  --astoria-surface-elevated: rgba(24, 36, 33, 0.93);
-  --astoria-user-bubble: rgba(26, 42, 38, 0.86);
-  --astoria-bot-bubble: rgba(17, 26, 24, 0.89);
-  --astoria-text: #D5DFDC;
-  --astoria-text-muted: #8EA39D;
-  --astoria-narration: #B0C2BC;
-  --astoria-dialogue: #E5EFEA;
+  --astoria-base-rgb: 13, 20, 19;
+  --astoria-user-rgb: 21, 35, 32;
+  --astoria-surface: rgba(16, 24, 22, 0.74);
+  --astoria-surface-elevated: rgba(20, 31, 28, 0.84);
+  --astoria-text: #D9E3E0;
+  --astoria-text-muted: #92A8A2;
+  --astoria-narration: #B4C7C1;
+  --astoria-dialogue: #EAF3EE;
   --astoria-accent: #6BA696;
-  --astoria-accent-soft: rgba(107, 166, 150, 0.16);
+  --astoria-accent-soft: rgba(107, 166, 150, 0.18);
   --astoria-user-accent: #7DB5A6;
-  --astoria-bot-accent: #8CA3B8;
-  --astoria-border: rgba(175, 210, 198, 0.11);
+  --astoria-bot-accent: #90A7BD;
+  --astoria-border: rgba(175, 210, 198, 0.16);
 
-  /* Variables natives SillyTavern */
   --SmartThemeBodyColor: var(--astoria-text);
   --SmartThemeEmColor: var(--astoria-narration);
   --SmartThemeQuoteColor: var(--astoria-dialogue);
-  --SmartThemeBlurTintColor: var(--astoria-surface);
-  --SmartThemeChatTintColor: var(--astoria-base);
+  --SmartThemeBlurTintColor: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha));
+  --SmartThemeChatTintColor: rgba(0, 0, 0, 0);
   --SmartThemeBorderColor: var(--astoria-border);
-  --SmartThemeShadowColor: rgba(0, 0, 0, 0.42);
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.35);
   --SmartThemeUnderlineColor: var(--astoria-accent);
 }
 
 /* --------------------------------------------------------------------------
-   1. FOND D'ÉCRAN SILLYTAVERN TOUJOURS VISIBLE & CONFORT VISUEL
+   1. FOND D'ÉCRAN SILLYTAVERN TOUJOURS VISIBLE & ZERO DOUBLE-VOILE
    -------------------------------------------------------------------------- */
 html {
   background-color: var(--astoria-base) !important;
@@ -154,7 +150,6 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-/* Garde body transparent pour ne jamais masquer #bg1 / #bg_custom de SillyTavern */
 body {
   background-color: transparent !important;
   color: var(--astoria-text) !important;
@@ -184,26 +179,28 @@ html.astoria-bundled-bg #bg_custom {
 }
 
 /* --------------------------------------------------------------------------
-   2. BARRE SUPÉRIEURE (#top-bar / #top-settings-holder) & TIROIRS (.drawer)
+   2. BARRE SUPÉRIEURE FLOTTANTE & TIROIRS DE NAVIGATION
    -------------------------------------------------------------------------- */
 #top-bar {
-  background: var(--astoria-surface-elevated) !important;
+  background: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha)) !important;
   backdrop-filter: blur(var(--astoria-blur)) !important;
   -webkit-backdrop-filter: blur(var(--astoria-blur)) !important;
   border-bottom: 1px solid var(--astoria-border) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
 }
 
 #top-settings-holder .drawer-icon {
   color: var(--astoria-text-muted) !important;
-  transition: color 160ms ease, transform 160ms ease, background-color 160ms ease;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 #top-settings-holder .drawer-icon:hover,
 #top-settings-holder .drawer-icon.openIcon {
   color: var(--astoria-accent) !important;
-  background-color: var(--astoria-accent-soft) !important;
+  background: var(--astoria-accent-soft) !important;
+  border-color: var(--astoria-border);
 }
 
 .drawer-content,
@@ -211,12 +208,13 @@ html.astoria-bundled-bg #bg_custom {
 #right-nav-panel,
 #character_popup,
 #shadow_popup {
-  background: var(--astoria-surface-elevated) !important;
+  background: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha)) !important;
   backdrop-filter: blur(calc(var(--astoria-blur) + 4px)) !important;
   -webkit-backdrop-filter: blur(calc(var(--astoria-blur) + 4px)) !important;
   border: 1px solid var(--astoria-border) !important;
   color: var(--astoria-text) !important;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 14px !important;
 }
 
 .drawer-header,
@@ -227,18 +225,123 @@ html.astoria-bundled-bg #bg_custom {
 }
 
 /* --------------------------------------------------------------------------
-   3. ZONE DE CHAT (#sheld & #chat) & MESSAGES (.mes)
+   3. HUD ORBITAL HTML (#astoria-orbital-hud) INJECTÉ EN HAUT DU CHAT
    -------------------------------------------------------------------------- */
+#sheld,
+#chat_wrapper,
+#form_sheld {
+  background: transparent !important;
+  border: none !important;
+}
+
 #sheld {
   max-width: 1080px;
   margin: 0 auto;
-  background: transparent !important;
 }
 
+#astoria-orbital-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 8px 14px 4px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha));
+  backdrop-filter: blur(var(--astoria-blur));
+  -webkit-backdrop-filter: blur(var(--astoria-blur));
+  border: 1px solid var(--astoria-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  color: var(--astoria-text);
+  position: relative;
+  z-index: 3;
+}
+
+.astoria-hud-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.astoria-hud-bot {
+  color: var(--astoria-bot-accent);
+}
+
+.astoria-hud-sep {
+  color: var(--astoria-text-muted);
+  opacity: 0.7;
+}
+
+.astoria-hud-user {
+  color: var(--astoria-user-accent);
+}
+
+.astoria-hud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.astoria-hud-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.astoria-hud-swatches button {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.astoria-hud-swatches button[data-astoria-pick-theme="nebula"] { background: #6e9bc4; }
+.astoria-hud-swatches button[data-astoria-pick-theme="amber"] { background: #c78e65; }
+.astoria-hud-swatches button[data-astoria-pick-theme="crimson"] { background: #c27e93; }
+.astoria-hud-swatches button[data-astoria-pick-theme="emerald"] { background: #6ba696; }
+
+.astoria-hud-swatches button.is-active,
+.astoria-hud-swatches button:hover {
+  transform: scale(1.18);
+  border-color: #f0f4ff;
+}
+
+#astoria-hud-layout {
+  background: rgba(8, 10, 16, 0.55);
+  border: 1px solid var(--astoria-border);
+  color: var(--astoria-text);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.astoria-hud-alpha-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--astoria-text-muted);
+  font-size: 11px;
+}
+
+.astoria-hud-alpha-wrap input[type="range"] {
+  width: 68px;
+  accent-color: var(--astoria-accent);
+}
+
+/* --------------------------------------------------------------------------
+   4. ZONE DE CHAT (#chat), BOX TRANSPARENTES & ORNEMENTS CSS D'ANGLES
+   -------------------------------------------------------------------------- */
 #chat {
   background: transparent !important;
   border: none !important;
-  padding: 16px 14px 28px !important;
+  padding: 12px 14px 28px !important;
   scrollbar-width: thin;
   scrollbar-color: var(--astoria-border) transparent;
 }
@@ -249,53 +352,97 @@ html.astoria-bundled-bg #bg_custom {
   padding: 16px 18px !important;
   border-radius: 14px !important;
   border: 1px solid var(--astoria-border) !important;
-  background: color-mix(in srgb, var(--astoria-base) var(--astoria-bubble-alpha), transparent) !important;
-  backdrop-filter: blur(var(--astoria-blur));
-  -webkit-backdrop-filter: blur(var(--astoria-blur));
+  background: rgba(var(--astoria-base-rgb), var(--astoria-bubble-alpha)) !important;
+  backdrop-filter: blur(var(--astoria-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--astoria-blur)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.22);
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 #chat .mes[is_user="true"] {
-  background: color-mix(in srgb, var(--astoria-user-accent) 14%, color-mix(in srgb, var(--astoria-base) var(--astoria-bubble-alpha), transparent)) !important;
-  border-color: color-mix(in srgb, var(--astoria-user-accent) 32%, transparent) !important;
+  background: rgba(var(--astoria-user-rgb), var(--astoria-bubble-alpha)) !important;
+  border-color: color-mix(in srgb, var(--astoria-user-accent) 34%, transparent) !important;
 }
 
 #chat .mes[is_user="false"]:not([is_system="true"]) {
-  background: color-mix(in srgb, var(--astoria-base) var(--astoria-bubble-alpha), transparent) !important;
-  border-color: color-mix(in srgb, var(--astoria-bot-accent) 24%, transparent) !important;
+  background: rgba(var(--astoria-base-rgb), var(--astoria-bubble-alpha)) !important;
+  border-color: color-mix(in srgb, var(--astoria-bot-accent) 26%, transparent) !important;
 }
 
 #chat .mes[is_system="true"] {
-  background: rgba(15, 17, 24, 0.72) !important;
+  background: rgba(var(--astoria-base-rgb), calc(var(--astoria-bubble-alpha) * 0.85)) !important;
   border-style: dashed !important;
   color: var(--astoria-text-muted) !important;
 }
 
-/* --- Avatars (Bot & Persona Masculin) --- */
+/* Ornements CSS d'angles (Corner Brackets) */
+:root[data-astoria-ornaments="on"] #chat .mes::before,
+:root[data-astoria-ornaments="on"] #chat .mes::after,
+:root[data-astoria-ornaments="on"] #send_form::before,
+:root[data-astoria-ornaments="on"] #send_form::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+:root[data-astoria-ornaments="on"] #chat .mes::before,
+:root[data-astoria-ornaments="on"] #send_form::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1.5px solid var(--astoria-accent);
+  border-left: 1.5px solid var(--astoria-accent);
+  border-top-left-radius: 3px;
+}
+
+:root[data-astoria-ornaments="on"] #chat .mes::after,
+:root[data-astoria-ornaments="on"] #send_form::after {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 1.5px solid var(--astoria-accent);
+  border-right: 1.5px solid var(--astoria-accent);
+  border-bottom-right-radius: 3px;
+}
+
+:root[data-astoria-ornaments="on"] #chat .mes[is_user="true"]::before,
+:root[data-astoria-ornaments="on"] #chat .mes[is_user="true"]::after {
+  border-color: var(--astoria-user-accent);
+}
+
+:root[data-astoria-ornaments="on"] #chat .mes[is_user="false"]::before,
+:root[data-astoria-ornaments="on"] #chat .mes[is_user="false"]::after {
+  border-color: var(--astoria-bot-accent);
+}
+
+/* --- Avatars --- */
 #chat .mes .avatar img,
 .avatar img {
   border-radius: 12px !important;
   border: 1.5px solid var(--astoria-border) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   object-fit: cover;
 }
 
 #chat .mes[is_user="true"] .avatar img {
-  border-color: color-mix(in srgb, var(--astoria-user-accent) 55%, transparent) !important;
+  border-color: var(--astoria-user-accent) !important;
 }
 
 #chat .mes[is_user="false"] .avatar img {
-  border-color: color-mix(in srgb, var(--astoria-bot-accent) 55%, transparent) !important;
+  border-color: var(--astoria-bot-accent) !important;
 }
 
-/* --- Noms & Métadonnées --- */
+/* --- Noms, Badges de rôle & Actions --- */
 #chat .mes .ch_name {
   margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 #chat .mes .name_text {
   font-weight: 600 !important;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.02em;
   color: var(--astoria-bot-accent) !important;
 }
 
@@ -305,13 +452,12 @@ html.astoria-bundled-bg #bg_custom {
 
 #chat .mes .timestamp {
   color: var(--astoria-text-muted) !important;
-  font-size: 0.78em !important;
-  opacity: 0.78;
+  font-size: 0.76em !important;
+  opacity: 0.8;
 }
 
-/* --- Boutons d'actions et Swipes --- */
 #chat .mes .mes_buttons {
-  opacity: 0.55;
+  opacity: 0.62;
   transition: opacity 150ms ease;
 }
 
@@ -323,7 +469,7 @@ html.astoria-bundled-bg #bg_custom {
 .swipe_left,
 .swipe_right {
   color: var(--astoria-text-muted) !important;
-  border-radius: 6px;
+  border-radius: 7px;
   transition: color 150ms ease, background-color 150ms ease;
 }
 
@@ -339,7 +485,7 @@ html.astoria-bundled-bg #bg_custom {
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Typographie RP & Confort de Lecture --- */
+/* --- Typographie RP, Dialogues & Comms Sci-Fi [...] --- */
 #chat .mes .mes_text {
   font-size: var(--astoria-font-size) !important;
   line-height: var(--astoria-line-height) !important;
@@ -358,6 +504,14 @@ html.astoria-bundled-bg #bg_custom {
   font-weight: 500;
 }
 
+:root[data-astoria-dialogue="enhanced"] #chat .mes .mes_text .astoria-comm {
+  color: var(--astoria-accent) !important;
+  background: var(--astoria-accent-soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.94em;
+}
+
 #chat .mes .mes_text strong {
   color: var(--astoria-dialogue) !important;
   font-weight: 600;
@@ -373,17 +527,44 @@ html.astoria-bundled-bg #bg_custom {
 
 #chat .mes .mes_text code,
 #chat .mes .mes_text pre {
-  background: rgba(8, 10, 14, 0.78) !important;
+  background: rgba(8, 10, 14, 0.72) !important;
   border: 1px solid var(--astoria-border) !important;
   color: var(--astoria-text) !important;
   border-radius: 8px;
 }
 
 /* --------------------------------------------------------------------------
-   4. VARIANTES DE MISE EN PAGE DES MESSAGES (STYLE MOONLIT ECHOES)
+   5. 5 MISES EN PAGE DES MESSAGES (CYBER-HUD, MURMURE, ÉCHO, CHRONIQUE, FLUX)
    -------------------------------------------------------------------------- */
 
-/* Style Murmure : bulles asymétriques droite/gauche pour bien séparer Bot & Persona */
+/* 5A. Cyber-HUD : coins biseautés & tags de rôle discrets */
+:root[data-astoria-layout="hud"] #chat .mes {
+  border-radius: 4px 16px 4px 16px !important;
+  padding: 18px 20px !important;
+}
+
+:root[data-astoria-layout="hud"] #chat .mes[is_user="true"] {
+  border-radius: 16px 4px 16px 4px !important;
+}
+
+:root[data-astoria-layout="hud"] #chat .mes[is_false]::after,
+:root[data-astoria-layout="hud"] #chat .mes[is_user="false"] .name_text::after {
+  content: " · BOT";
+  font-size: 0.72em;
+  opacity: 0.65;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+:root[data-astoria-layout="hud"] #chat .mes[is_user="true"] .name_text::after {
+  content: " · PERSONA";
+  font-size: 0.72em;
+  opacity: 0.65;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* 5B. Murmure : bulles asymétriques droite/gauche */
 :root[data-astoria-layout="whisper"] #chat .mes {
   max-width: 84% !important;
 }
@@ -403,7 +584,7 @@ html.astoria-bundled-bg #bg_custom {
   border-bottom-left-radius: 4px !important;
 }
 
-/* Style Chronique : roman centré très reposant pour les longs RP */
+/* 5C. Chronique : roman centré */
 :root[data-astoria-layout="chronicle"] #chat .mes {
   max-width: 780px !important;
   margin-left: auto !important;
@@ -412,9 +593,9 @@ html.astoria-bundled-bg #bg_custom {
   border-radius: 10px !important;
 }
 
-/* Style Flux : épuré avec séparateurs discrets */
+/* 5D. Flux : minimaliste avec séparateur */
 :root[data-astoria-layout="flux"] #chat .mes {
-  background: rgba(12, 14, 20, 0.42) !important;
+  background: rgba(var(--astoria-base-rgb), calc(var(--astoria-bubble-alpha) * 0.6)) !important;
   border: none !important;
   border-bottom: 1px solid var(--astoria-border) !important;
   border-radius: 0 !important;
@@ -422,17 +603,18 @@ html.astoria-bundled-bg #bg_custom {
 }
 
 /* --------------------------------------------------------------------------
-   5. COMPOSER & ZONE DE SAISIE (#send_form)
+   6. COMPOSER FLOTTANT (#send_form) & INTERFACE COMPLÈTE SILLYTAVERN
    -------------------------------------------------------------------------- */
 #send_form {
-  background: var(--astoria-surface-elevated) !important;
+  position: relative;
+  background: rgba(var(--astoria-base-rgb), var(--astoria-panel-alpha)) !important;
   backdrop-filter: blur(var(--astoria-blur)) !important;
   -webkit-backdrop-filter: blur(var(--astoria-blur)) !important;
   border: 1px solid var(--astoria-border) !important;
-  border-radius: 14px !important;
-  padding: 6px 10px !important;
+  border-radius: 16px !important;
+  padding: 8px 12px !important;
   margin-bottom: 10px !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
 #send_textarea {
@@ -445,14 +627,14 @@ html.astoria-bundled-bg #bg_custom {
 
 #send_textarea::placeholder {
   color: var(--astoria-text-muted) !important;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 #send_but,
 #options_button,
 #extensionsMenuButton {
   color: var(--astoria-text-muted) !important;
-  border-radius: 8px !important;
+  border-radius: 9px !important;
   transition: color 150ms ease, background-color 150ms ease;
 }
 
@@ -463,23 +645,20 @@ html.astoria-bundled-bg #bg_custom {
   background: var(--astoria-accent-soft) !important;
 }
 
-/* --------------------------------------------------------------------------
-   6. LISTE DE PERSONNAGES, LOREBOOK, MODALES & FORMULAIRES
-   -------------------------------------------------------------------------- */
 .character_select,
 .bogus_folder_select,
 .world_entry,
 .list-group-item {
-  background: var(--astoria-surface) !important;
+  background: rgba(var(--astoria-base-rgb), 0.65) !important;
   border: 1px solid var(--astoria-border) !important;
-  border-radius: 10px !important;
+  border-radius: 11px !important;
   color: var(--astoria-text) !important;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .character_select:hover,
 .world_entry:hover {
-  background: var(--astoria-surface-elevated) !important;
+  background: rgba(var(--astoria-base-rgb), 0.85) !important;
   border-color: var(--astoria-accent) !important;
 }
 
@@ -491,24 +670,25 @@ html.astoria-bundled-bg #bg_custom {
   background: var(--astoria-accent-soft) !important;
   border: 1px solid var(--astoria-border) !important;
   color: var(--astoria-text) !important;
-  border-radius: 6px !important;
+  border-radius: 7px !important;
 }
 
 .popup,
 .dialogue_popup,
 dialog.popup {
-  background: var(--astoria-surface-elevated) !important;
+  background: rgba(var(--astoria-base-rgb), 0.92) !important;
+  backdrop-filter: blur(14px) !important;
   border: 1px solid var(--astoria-border) !important;
   border-radius: 16px !important;
   color: var(--astoria-text) !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
 }
 
 .menu_button {
-  background: var(--astoria-surface) !important;
+  background: rgba(var(--astoria-base-rgb), 0.72) !important;
   border: 1px solid var(--astoria-border) !important;
   color: var(--astoria-text) !important;
-  border-radius: 8px !important;
+  border-radius: 9px !important;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
@@ -531,10 +711,10 @@ input[type="password"],
 select.text_pole,
 textarea.text_pole,
 .text_pole {
-  background: rgba(10, 12, 18, 0.65) !important;
+  background: rgba(8, 10, 16, 0.6) !important;
   border: 1px solid var(--astoria-border) !important;
   color: var(--astoria-text) !important;
-  border-radius: 8px !important;
+  border-radius: 9px !important;
 }
 
 input.text_pole:focus,
@@ -542,6 +722,22 @@ textarea.text_pole:focus,
 select.text_pole:focus {
   border-color: var(--astoria-accent) !important;
   outline: none !important;
+}
+
+.astoria-panel-section {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--astoria-border);
+}
+
+.astoria-panel-section:last-child {
+  border-bottom: none;
+}
+
+.astoria-section-title {
+  font-size: 0.86em;
+  font-weight: 600;
+  color: var(--astoria-accent);
+  margin-bottom: 8px;
 }
 
 .astoria-settings-panel .astoria-setting-group {
@@ -555,10 +751,23 @@ select.text_pole:focus {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
-/* Scrollbars discrètes */
+.astoria-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px !important;
+  font-size: 0.86em;
+}
+
+.astoria-status-note {
+  margin-top: 6px;
+  font-size: 0.82em;
+  color: var(--astoria-accent);
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -578,5 +787,9 @@ select.text_pole:focus {
   #chat .mes {
     padding: 12px 14px !important;
     max-width: 100% !important;
+  }
+  #astoria-orbital-hud {
+    margin: 6px 10px 2px;
+    padding: 8px 10px;
   }
 }

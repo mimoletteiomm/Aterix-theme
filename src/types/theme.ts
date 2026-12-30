@@ -1,6 +1,6 @@
 export type ThemeId = 'nebula' | 'amber' | 'crimson' | 'emerald';
 
-export type ChatLayoutId = 'echo' | 'whisper' | 'chronicle' | 'flux';
+export type ChatLayoutId = 'hud' | 'echo' | 'whisper' | 'chronicle' | 'flux';
 
 export type NovelAIModelId =
   | 'nai-diffusion-4-5-full'
@@ -14,6 +14,8 @@ export interface ThemePalette {
   subtitle: string;
   universe: string;
   bgBase: string;
+  bgRgb: string;
+  userRgb: string;
   bgSurface: string;
   bgSurfaceElevated: string;
   bgUserBubble: string;
@@ -32,7 +34,7 @@ export interface ThemePalette {
 
 export interface ComfortSettings {
   bgDimOpacity: number;      // 0.00 to 0.85 (assombrissement du fond)
-  bubbleOpacity: number;     // 0.35 to 0.95 (opacité des bulles pour laisser voir le fond)
+  bubbleOpacity: number;     // 0.10 to 0.90 (opacité des box de chat)
   blurStrength: number;      // 0 to 20 px
   fontSize: number;          // 14 to 19 px
   lineHeight: number;        // 1.5 to 1.9
@@ -41,6 +43,8 @@ export interface ComfortSettings {
   showAvatarsRounded: boolean;
   compactTopBar: boolean;
   preserveUserBackground: boolean;
+  showOrbitalHud: boolean;
+  showCornerOrnaments: boolean;
 }
 
 export interface ExtensionMeta {
