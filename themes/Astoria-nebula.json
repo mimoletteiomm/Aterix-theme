@@ -17,5 +17,6 @@
   "no_shadows": false,
   "chat_width": 64,
   "avatar_style": 1,
-  "waifuMode": false
+  "waifuMode": false,
+  "custom_css": "#preloader { background: rgba(12, 15, 24, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: #DDE2EE !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: #6E9BC4 !important; }"
 }

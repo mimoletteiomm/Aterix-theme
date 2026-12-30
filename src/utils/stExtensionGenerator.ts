@@ -164,6 +164,7 @@ export function generateThemePresetJson(theme: ThemePalette): string {
       chat_width: 64,
       avatar_style: 1,
       waifuMode: false,
+      custom_css: `#preloader { background: rgba(${theme.bgRgb}, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: ${theme.textPrimary} !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: ${theme.accent} !important; }`,
     },
     null,
     2
@@ -1298,6 +1299,31 @@ select.text_pole:focus {
   margin-top: 6px;
   font-size: 0.82em;
   color: var(--astoria-accent);
+}
+
+/* --------------------------------------------------------------------------
+   7. ÉCRAN DE CHARGEMENT INITIAL (#preloader / .load-spinner) SANS BOX LOURDE
+   -------------------------------------------------------------------------- */
+#preloader {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(var(--astoria-base-rgb), 0.92) 0%,
+    var(--astoria-base) 100%
+  ) !important;
+}
+
+#preloader .load-spinner,
+.load-spinner {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--astoria-text) !important;
+}
+
+#preloader .fa-gear,
+#preloader .fa-cog,
+.load-spinner i {
+  color: var(--astoria-accent) !important;
 }
 
 ::-webkit-scrollbar {

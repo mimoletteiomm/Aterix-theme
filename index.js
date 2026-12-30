@@ -35,7 +35,8 @@ const ASTORIA_THEMES = [
       "no_shadows": false,
       "chat_width": 64,
       "avatar_style": 1,
-      "waifuMode": false
+      "waifuMode": false,
+      "custom_css": "#preloader { background: rgba(12, 15, 24, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: #DDE2EE !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: #6E9BC4 !important; }"
     }
   },
   {
@@ -67,7 +68,8 @@ const ASTORIA_THEMES = [
       "no_shadows": false,
       "chat_width": 64,
       "avatar_style": 1,
-      "waifuMode": false
+      "waifuMode": false,
+      "custom_css": "#preloader { background: rgba(18, 15, 14, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: #E3DCD1 !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: #C78E65 !important; }"
     }
   },
   {
@@ -99,7 +101,8 @@ const ASTORIA_THEMES = [
       "no_shadows": false,
       "chat_width": 64,
       "avatar_style": 1,
-      "waifuMode": false
+      "waifuMode": false,
+      "custom_css": "#preloader { background: rgba(20, 14, 23, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: #E4DCE3 !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: #C27E93 !important; }"
     }
   },
   {
@@ -131,7 +134,8 @@ const ASTORIA_THEMES = [
       "no_shadows": false,
       "chat_width": 64,
       "avatar_style": 1,
-      "waifuMode": false
+      "waifuMode": false,
+      "custom_css": "#preloader { background: rgba(13, 20, 19, 0.96) !important; }\n#preloader .load-spinner, .load-spinner { background: transparent !important; border: none !important; box-shadow: none !important; color: #D9E3E0 !important; }\n#preloader .fa-gear, #preloader .fa-cog, .load-spinner i { color: #6BA696 !important; }"
     }
   }
 ];
